@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GalaxySMP — Paper 1.21.11 GOD Mace & GOD Armor MaceSMP szerver előre generált négyzetes világokkal és 2 havonta változó Seasonokkal.">
+  <meta name="description" content="GalaxySMP — Paper 1.21.11 GOD Mace & GOD Armor MaceSMP szerver előre generált négyzetes világokkal, okos hibernációval és 2 havonta változó Seasonokkal.">
   <meta name="theme-color" content="#0c0d14">
   <title>GalaxySMP — Paper 1.21.11 MaceSMP Szerver</title>
 
@@ -49,6 +49,7 @@
 
     html {
       overflow-x: clip;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -110,7 +111,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(12, 13, 20, 0.88);
+      background-color: rgba(12, 13, 20, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -159,8 +160,14 @@
       transition: color 0.18s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--text-primary);
+    }
+
+    .nav-links a.nav-highlight {
+      color: var(--accent-pink);
+      font-weight: 700;
     }
 
     .nav-actions {
@@ -320,7 +327,6 @@
       color: var(--text-secondary);
     }
 
-    /* Vastagabb, teljes szélességű kiemelt sáv */
     .server-strip {
       margin-top: 36px;
       background-color: var(--bg-surface);
@@ -392,7 +398,6 @@
       gap: 10px;
     }
 
-    /* Season visszaszámláló sáv */
     .season-strip {
       margin-top: 16px;
       background-color: var(--bg-surface);
@@ -751,6 +756,158 @@
     }
 
     /* =========================================================
+       DEDIKÁLT SZABÁLYZAT OLDAL (2. Oldal nézet)
+       ========================================================= */
+    .rules-page {
+      padding: 48px 0 80px;
+    }
+
+    .rules-nav-back {
+      margin-bottom: 24px;
+    }
+
+    .rules-hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 52px;
+    }
+
+    .rules-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      background: linear-gradient(100deg, #ffffff 30%, #9483ff 70%, #fb9af2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .rules-hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    .rules-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .rule-category-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .rule-category-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .rule-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      background-color: rgba(148, 131, 255, 0.12);
+      border: 1px solid rgba(148, 131, 255, 0.25);
+    }
+
+    .rule-category-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .rules-item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .rule-subitem {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .rule-subitem h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-allowed {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      text-transform: uppercase;
+    }
+
+    .badge-forbidden {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(251, 154, 242, 0.16);
+      color: var(--accent-pink);
+      border: 1px solid rgba(251, 154, 242, 0.35);
+      text-transform: uppercase;
+    }
+
+    .rule-subitem p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .punishment-banner {
+      margin-top: 36px;
+      background: linear-gradient(135deg, rgba(148, 131, 255, 0.08), rgba(251, 154, 242, 0.08));
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      text-align: center;
+    }
+
+    .punishment-banner h3 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .punishment-banner p {
+      margin: 0 auto 20px;
+      max-width: 660px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* =========================================================
        Csatlakozási szekció
        ========================================================= */
     .join-panel {
@@ -903,7 +1060,8 @@
 
       .worlds-grid,
       .systems-grid,
-      .info-grid {
+      .info-grid,
+      .rules-item-grid {
         grid-template-columns: 1fr;
       }
 
@@ -986,6 +1144,10 @@
       .section {
         padding: 52px 0;
       }
+
+      .rule-category-card {
+        padding: 22px 18px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -993,6 +1155,9 @@
       *::before,
       *::after {
         transition: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -1027,11 +1192,12 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Fő navigáció">
         <ul class="nav-links">
-          <li><a href="#fooldal">Főoldal</a></li>
-          <li><a href="#vilagok">Világok</a></li>
-          <li><a href="#rendszerek">Mace &amp; Armor</a></li>
-          <li><a href="#info">Infó</a></li>
-          <li><a href="#csatlakozas">Csatlakozás</a></li>
+          <li><a href="#fooldal" class="nav-home-link">Főoldal</a></li>
+          <li><a href="#vilagok" class="nav-home-link">Világok</a></li>
+          <li><a href="#rendszerek" class="nav-home-link">Mace &amp; Armor</a></li>
+          <li><a href="#info" class="nav-home-link">Infó</a></li>
+          <li><a href="#szabalyzat" class="nav-highlight">Szabályzat</a></li>
+          <li><a href="#csatlakozas" class="nav-home-link">Csatlakozás</a></li>
         </ul>
       </nav>
 
@@ -1060,7 +1226,10 @@
     </div>
   </header>
 
-  <main>
+  <!-- =========================================================
+       1. OLDAL NÉZET: FŐOLDAL (Szerver bemutató, funkciók)
+       ========================================================= -->
+  <main id="view-home">
     <!-- Fő szekció: GalaxySMP kiírás + IP csík + Season visszaszámláló -->
     <section class="hero">
       <div class="container">
@@ -1096,8 +1265,8 @@
           </div>
 
           <div class="strip-item strip-divider">
-            <span class="strip-label">Napi indulás</span>
-            <span class="strip-value">16:00-tól (AFK futás)</span>
+            <span class="strip-label">Napi üzemidő</span>
+            <span class="strip-value">14:00 – 22:00 (Auto-Wake)</span>
           </div>
 
           <div class="strip-actions">
@@ -1116,7 +1285,7 @@
           <div class="season-meta">
             <span class="season-badge" id="season-current-label">Season 1 • Nyitás: 2026. 12. 10.</span>
             <p class="season-title">Következő Season váltásig hátralévő idő</p>
-            <p class="season-sub" id="season-target-date">Következő Season: 2027. február 10. 16:00 (2 havonta)</p>
+            <p class="season-sub" id="season-target-date">Következő Season: 2027. február 10. 14:00 (2 havonta)</p>
           </div>
 
           <div class="countdown-grid" aria-live="off">
@@ -1247,8 +1416,8 @@
             </p>
             <ul class="feature-list">
               <li><strong>9 szint:</strong> Fa ➔ Kő ➔ Arany ➔ Vas ➔ Gyémánt ➔ Kvarc ➔ Netherite ➔ Rubin ➔ <strong>God Mace</strong>.</li>
-              <li><strong>Erősödő bónuszok:</strong> magasabb szinten erősebb enchantok és passzív effektek (Speed, Strength, Fire Resistance, Regeneration).</li>
-              <li><strong>Lélekkötött:</strong> nem dobható el és halálkor is megmarad, csak PvP halál esetén csökken 1 szintet (min. 1. szint).</li>
+              <li><strong>Erősödő bónuszok:</strong> magasabb szinten erősebb enchantok (Density, Breach, Wind Burst, Fire Aspect) és passzív effektek kézben tartva.</li>
+              <li><strong>Lélekkötött (Soulbound):</strong> nem dobható el, nem tehető ládába, csak PvP halál esetén csökken 1 szintet (min. 1. szint).</li>
             </ul>
           </article>
 
@@ -1259,35 +1428,34 @@
             </div>
             <h3>GOD Armor Szett</h3>
             <p class="card-text">
-              A rituálé során a kijelölt körön (20 blokkon) belül kell maradnod, különben megszakad.
-              Minden darab külön képességet ad:
+              <strong>Bármelyik darab van nálad</strong> (felvéve vagy az inventorydban), azonnal megkapod az <strong>örök Glowing körvonalat</strong> és a <strong>`[GOD]` rangot</strong>! (Kivéve a sisak 15 mp-es láthatatlansága alatt).
             </p>
             <ul class="feature-list">
-              <li><strong>Sisak (Health Boost V):</strong> <code>F</code> gombbal 15 mp teljes láthatatlanság (15 perc cd).</li>
-              <li><strong>Mellvért (Resistance II):</strong> <code>Shift + F</code> villámcsapás (10 mp cd).</li>
-              <li><strong>Nadrág (Strength II):</strong> <code>Shift + Q</code> 10 mp Player Tracker (60 mp cd).</li>
-              <li><strong>Csizma (Speed II):</strong> <code>Shift + Bal Klikk</code> Dash (2 mp cd) + végtelen Glowing és GOD rang.</li>
+              <li><strong>Sisak (Health Boost V):</strong> <code>F</code> gombbal 15 mp teljes láthatatlanság (a Glowing is eltűnik! 15 perc cd).</li>
+              <li><strong>Mellvért (Resistance II):</strong> <code>Shift + F</code> villámcsapás a célzott blokkra (10 mp cd).</li>
+              <li><strong>Nadrág (Strength II):</strong> <code>Shift + Q</code> 10 mp Player Tracker körvonal (60 mp cd).</li>
+              <li><strong>Csizma (Speed II):</strong> <code>Shift + Bal Klikk</code> Dash roham (2 mp cd).</li>
             </ul>
           </article>
         </div>
 
         <div class="cmd-bar">
           <strong>Fontos parancsok:</strong>
-          <span><code>/recipes</code> GOD Armor receptek</span>
+          <span><code>/recipes</code> GOD Armor receptek megtekintése</span>
           <span>•</span>
           <span><code>/tpa &lt;játékos&gt;</code> &amp; <code>/spawn</code> (5 perces cooldown)</span>
         </div>
       </div>
     </section>
 
-    <!-- Szerverinfó, nyitvatartás, Season váltás és szabályok -->
+    <!-- Szerverinfó, nyitvatartás, Season és szabályok -->
     <section class="section" id="info">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Szerverinfó és szabályok</span>
-          <h2>Nyitvatartás, Season és játékszabályok</h2>
+          <span class="section-kicker">Szerverinfó és működés</span>
+          <h2>Nyitvatartás, Season és alapelvek</h2>
           <p class="section-desc">
-            Őszintén leírva, mikor fut a szerver, hogyan működnek a Seasonok és mire számíts a világban.
+            Őszinte, egyszerű működés: mikor indul a szerver, hogyan ébresztheted fel magadnak, és hogyan működnek a szezonok.
           </p>
         </div>
 
@@ -1299,11 +1467,10 @@
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </div>
-            <h3>Nem 0–24-es, 16:00-tól indul</h3>
+            <h3>14:00 – 22:00 aktív időszak (Auto-Wake)</h3>
             <p class="card-text">
-              A szerver <strong>nem 0–24-es</strong>: minden nap <strong>16:00 órakor indul</strong>,
-              és amíg AFK-zol / fenn vagyunk, addig fut. Ha épp ráérek, már 16:00 előtt is
-              elindítom, vagy ha leállna, utána is újraindítom.
+              A szerver <strong>14:00-kor magától elindul</strong> és 2 óránként kap automatikus ébresztést egészen 22:00-ig. 
+              <strong>Kezdőbarát hibernáció:</strong> ha a szerver aludna, nem kell senkinek szólnod — <strong>elég rányomnod a belépésre a játékban</strong>, és 30 másodperc alatt magától felébred alád!
             </p>
           </article>
 
@@ -1318,9 +1485,9 @@
             </div>
             <h3>2 havonta Season váltás</h3>
             <p class="card-text">
-              A szerver <strong>2026. december 10-én</strong> nyitott az 1. Seasonnal, és
-              <strong>2 havonta</strong> váltunk új Seasonra — így a következő Season
-              <strong>2027. február 10-én 16:00-kor</strong> indul, tiszta lappal mindenkinek.
+              A szerver <strong>2026. december 10-én</strong> indult el az 1. Seasonnal. 
+              <strong>2 havonta</strong> teljesen tiszta lapot kap mindenki, így a következő Season
+              <strong>2027. február 10-én 14:00-kor</strong> veszi kezdetét!
             </p>
           </article>
 
@@ -1333,11 +1500,10 @@
                 <path d="M19 21l2-2"></path>
               </svg>
             </div>
-            <h3>Griefelni és PvP-zni lehet</h3>
+            <h3>Griefelni és PvP-zni szabad!</h3>
             <p class="card-text">
-              Ez egy harcra épülő MaceSMP: <strong>a griefelés megengedett!</strong> Más bázisok
-              megtámadása és kifosztása a játék része, ezért építs okosan és rejtsd el jól az
-              értékeidet.
+              Ez egy hamisítatlan MaceSMP: <strong>a bázisok lerablása, felrobbantása és a griefelés teljesen megengedett!</strong> 
+              Építs rejtett bunkert, védd a ládáidat, és légy óvatos, kiben bízol meg.
             </p>
           </article>
 
@@ -1347,11 +1513,11 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
-            <h3>Ami szigorúan tilos</h3>
+            <h3>Szigorú határok</h3>
             <ul class="rules-list">
-              <li><strong>Cheat &amp; X-ray tilos:</strong> hack kliensek és előnyt adó modok azonnali büntetéssel járnak.</li>
-              <li><strong>Kill-farm tilos:</strong> csapattárson vagy alt accounton való ölés-farmolás tiltott (3 órás cooldown + IP védelem).</li>
-              <li><strong>Normális hangnem:</strong> tiszteljük egymást a chaten és a Discordon.</li>
+              <li><strong>Cheat &amp; X-ray tilos:</strong> hack kliensek és botok azonnali bant vonnak maguk után. (Kizárólag alap FullBright engedélyezett, Water Vision tilos!).</li>
+              <li><strong>Kill-farm tilos:</strong> csapattárs vagy saját fiók ölésével szintet farmolni tilos (45 perces cooldown + IP védelem működik).</li>
+              <li><a href="#szabalyzat" style="color: var(--accent-pink); font-weight: 700; text-decoration: underline;">Olvasd el a teljes szabályzatot ide kattintva ➔</a></li>
             </ul>
           </article>
         </div>
@@ -1366,8 +1532,8 @@
             <span class="section-kicker">Csatlakozás</span>
             <h2>Így tudsz fellépni a szerverre</h2>
             <p class="section-desc">
-              Elég a gyári Minecraft Java Edition 1.21.11 — a saját Mace textúrákat a szerver
-              automatikusan letölti csatlakozáskor.
+              Elég a gyári Minecraft Java Edition 1.21.11 — az egyedi Mace textúrákat a szerver
+              automatikusan letölti belépéskor.
             </p>
 
             <ol class="steps-list">
@@ -1388,8 +1554,8 @@
               <li>
                 <span class="step-num">3</span>
                 <div>
-                  <strong>Lépj be a Discordra</strong>
-                  <p>Itt látod, ha 16:00 előtt elindul a szerver vagy ha újraindul.</p>
+                  <strong>Lépj be a Discord szerverünkre</strong>
+                  <p>Itt értesülsz az eseményekről, a Season váltásokról és a közösségről.</p>
                 </div>
               </li>
             </ol>
@@ -1397,7 +1563,7 @@
 
           <div class="join-cta-box">
             <p class="join-cta-title">Indulhat a MaceSMP?</p>
-            <p class="join-cta-sub">Másold ki az IP-t egy gombnyomással, vagy csatlakozz a Discordunkhoz.</p>
+            <p class="join-cta-sub">Másold ki az IP-t egyetlen kattintással, vagy ugorj be a Discordra!</p>
             <div class="join-buttons">
               <button type="button" class="btn btn-primary copy-ip-btn" data-ip="galaxysmp.mcshost.com">
                 <span class="copy-label">IP másolása: galaxysmp.mcshost.com</span>
@@ -1412,6 +1578,158 @@
     </section>
   </main>
 
+  <!-- =========================================================
+       2. OLDAL NÉZET: DEDIKÁLT SZABÁLYZAT OLDAL (#szabalyzat)
+       ========================================================= -->
+  <main id="view-rules" style="display: none;">
+    <div class="container rules-page">
+      <div class="rules-nav-back">
+        <a href="#fooldal" class="btn btn-outline btn-sm">
+          ← Vissza a főoldalra
+        </a>
+      </div>
+
+      <header class="rules-hero">
+        <span class="section-kicker">Hivatalos Szabálykönyv</span>
+        <h1>GalaxySMP Szabályzat</h1>
+        <p>
+          A szerverre való belépéssel automatikusan elfogadod az alábbi szabályokat. 
+          A szabályzat nem ismerete nem mentesít a büntetés alól! A célunk a vérpezsdítő, élvezetes és tiszta verseny.
+        </p>
+      </header>
+
+      <div class="rules-categories">
+        <!-- 1. Kategória: Fair Play & Kliensek -->
+        <article class="rule-category-card">
+          <div class="rule-category-header">
+            <span class="rule-cat-badge">🛡️</span>
+            <div>
+              <h2>1. Csalások, Kliensek és Látási Segédeszközök</h2>
+              <span class="section-desc">Minden olyan modifikáció, ami nem a tiszta játékot szolgálja, szigorúan tilos.</span>
+            </div>
+          </div>
+          <div class="rules-item-grid">
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Engedélyezett</span> Alap FullBright (Gamma)</h3>
+              <p>Egyedül az <strong>alapértelmezett FullBright</strong> (alap éjszakai látás / fényerő felhúzása) engedélyezett, hogy lásd a sötét barlangokat fáklyák nélkül is.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Szigorúan Tilos</span> Water Vision, Lava Vision &amp; X-Ray</h3>
+              <p>Szigorúan tilos bármilyen <strong>Water Vision</strong> (amivel kitisztul a víz alatti látás és átlátsz a vizeken), Lava Vision, Conduit exploit vagy X-Ray textúra/mod használata!</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Tilos</span> Hack kliensek és modulok</h3>
+              <p>KillAura, Auto-Totem, Baritone, Fly, Speed, Reach és bármely más nem vanilla játékmechanikát biztosító kliens (Meteor, Aristois, Wurst stb.) <strong>azonnali végleges kitiltást</strong> von maga után.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Tilos</span> Bugkihasználás és Dupe</h3>
+              <p>Minden duplikálási (dupe) módszer és hiba kihasználása tilos. Ha hibát találsz, kötelességed azonnal jelenteni Discordon (jutalomban részesülsz érte!).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Kategória: MaceSMP & Kill-Farm védelem -->
+        <article class="rule-category-card">
+          <div class="rule-category-header">
+            <span class="rule-cat-badge">⚡</span>
+            <div>
+              <h2>2. MaceSMP &amp; Fejlődési Szabályok</h2>
+              <span class="section-desc">A fegyvered fejlesztése a harcról és a becsületről szól, nem a trükközésről.</span>
+            </div>
+          </div>
+          <div class="rules-item-grid">
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Szigorúan tilos</span> Kill-farmolás (Csapattárs / Alt)</h3>
+              <p>Szigorúan tilos csapattársak, barátok vagy saját másodlagos (alt) fiókok megbeszélt, sorozatos leölésével szintezni a Mace-t. A szerveren <strong>45 perces áldozat-cooldown</strong> és <strong>azonos IP-cím védelem</strong> fut. Ennek kijátszása (pl. VPN) azonnali 1. szintre való visszaminősítést és bant von maga után!</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Rendszer</span> Lélekkötött (Soulbound) Mace</h3>
+              <p>A Mace nem dobható el és nem tárolható külső dobozokban (láda, bundle, díszített váza). Halálkor nem veszik el, de PvP halál esetén <strong>veszít 1 szintet</strong>. Tilos megkísérelni a fegyvert mechanikai hibákkal átadni másnak.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Rendszer</span> Üllő védelem</h3>
+              <p>A Mace nevét és tulajdonságait a szerver védi az üllőn. Nem nevezheted át úgy, hogy megtévessz vele más játékosokat a valós szintedről.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Engedélyezett</span> Legitim PvP vadászat</h3>
+              <p>Bárkit megtámadhatsz a világban! Ha egy legitim harcban győzöl le egy játékost a vadonban, a Mace-ed szintet lép és azonnal megkapja az új szinthez járó bónuszokat és enchantokat.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Kategória: GOD Armor & Rituálék -->
+        <article class="rule-category-card">
+          <div class="rule-category-header">
+            <span class="rule-cat-badge">🔥</span>
+            <div>
+              <h2>3. GOD Armor, Örök Glowing és Rituálé Kódex</h2>
+              <span class="section-desc">Az isteni vértek megszerzése és viselése a szerver legveszélyesebb státusza.</span>
+            </div>
+          </div>
+          <div class="rules-item-grid">
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Rendszer</span> Bármelyik darab $\rightarrow$ Örök Glowing &amp; GOD Rang!</h3>
+              <p><strong>Bármilyen GOD Armor darab van nálad</strong> (akár felvéve, akár csak az inventorydban hordva), azonnal megkapod az <strong>örök Glowing (világító körvonal) effsocketet</strong> és a <strong>`[GOD]` rangot</strong>! Ez alól az egyetlen kivétel az a 15 másodperc, amikor a Sisakkal aktiválod a láthatatlanságot.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Játékmenet</span> A Rituálé megtámadása LEGÁLIS!</h3>
+              <p>Amikor valaki elindítja a GOD Armor készítését a <code>/recipes</code> menüből, a helyszínen egy <strong>20 blokkos tűzgyűrű és egy beacon</strong> jelenik meg. <strong>Minden játékosnak joga van odamenni, megzavarni a rituálét és megölni a készítőt</strong>, hogy megakadályozza az isteni vért megszületését!</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Rendszer</span> Rituálé kör elhagyása</h3>
+              <p>A készítőnek a tűzkörön (20 blokkon) belül kell maradnia a visszaszámlálás végéig. Ha kilépsz a körből, vagy meghalsz közben, a rituálé megszakad és a nyersanyagok elvesznek.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Tilos</span> Combat-Log (Harc közbeni kilépés)</h3>
+              <p>Tilos PvP harc, rablás vagy rituálé-támadás közben kilépni a szerverről az értékeid megmentése érdekében.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Kategória: Griefelés, Bázisok és Közösség -->
+        <article class="rule-category-card">
+          <div class="rule-category-header">
+            <span class="rule-cat-badge">⚔️</span>
+            <div>
+              <h2>4. Griefelés, Rablás és Közösségi Normák</h2>
+              <span class="section-desc">Szabad a harc és a rablás, de a tisztelet mindenkinek kijár.</span>
+            </div>
+          </div>
+          <div class="rules-item-grid">
+            <div class="rule-subitem">
+              <h3><span class="badge-allowed">Engedélyezett</span> Griefelés és Rablás</h3>
+              <p>A GalaxySMP egy veszélyes világ: <strong>más bázisát megtalálni, kifosztani és szétrombolni teljesen megengedett!</strong> Ne bízz senkiben vakon, a ládáidat és a kincseidet jól rejtsd el a föld alá vagy az End távoli részeire.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Tilos</span> Spawn-Trapping (Végtelen ölőcsapdák)</h3>
+              <p>Tilos a kezdőpontot (Spawn) vagy portálokat úgy beépíteni csapdákkal, hogy az újonnan belépő játékosnak esélye se legyen kijutni.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Tilos</span> Toxikusság, Rasszizmus, Doxxing</h3>
+              <p>A jókedvű rivalizálás belefér, de a valós életbeli fenyegetőzés, rasszizmus, gyűlöletbeszéd és a doxxing <strong>azonnali, végleges kitiltást</strong> von maga után.</p>
+            </div>
+            <div class="rule-subitem">
+              <h3><span class="badge-forbidden">Tilos</span> Hirdetés és Spam</h3>
+              <p>Más szerverek és külső Discord linkek hirdetése a chaten szigorúan tilos.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Büntetési tájékoztató -->
+      <div class="punishment-banner">
+        <h3>⚖️ Szankciók és Büntetési Tételek</h3>
+        <p>
+          A szabályszegés súlyosságától függően az adminisztrátorok az alábbi büntetéseket szabhatják ki:
+          <strong>Figyelmeztetés ➔ Mace szint levonás ➔ Felszerelés törlés ➔ Ideiglenes kitiltás (1-14 nap) ➔ Végleges ban.</strong>
+        </p>
+        <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Kérdésed vagy panaszod van? Írj Discordon!
+        </a>
+      </div>
+    </div>
+  </main>
+
   <!-- Lábléc -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1421,9 +1739,10 @@
       </div>
 
       <div class="footer-links">
-        <a href="#vilagok">Világok</a>
-        <a href="#rendszerek">Mace &amp; Armor</a>
-        <a href="#info">Infó &amp; Szabályok</a>
+        <a href="#fooldal" class="nav-home-link">Főoldal</a>
+        <a href="#vilagok" class="nav-home-link">Világok</a>
+        <a href="#rendszerek" class="nav-home-link">Mace &amp; Armor</a>
+        <a href="#szabalyzat" class="nav-highlight">Szabályzat</a>
         <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
@@ -1431,10 +1750,11 @@
 
   <script>
     /* =========================================================
-       GalaxySMP — Beágyazott vanilla JavaScript
-       1) Simán animált legördülés navigációs kattintáskor
-       2) 2 hónapos Season visszaszámláló (nyitás: 2026. 12. 10.)
-       3) IP-cím másolása vágólapra + mobilmenü kezelése
+       GalaxySMP — Beágyazott JavaScript
+       1) SPA Nézetváltó (#szabalyzat vs #fooldal)
+       2) Selymesen finom görgetés animáció (Smooth Scroll Engine)
+       3) 2 hónapos Season visszaszámláló (nyitás: 2026. 12. 10.)
+       4) IP-cím másolása vágólapra + mobilmenü kezelése
        ========================================================= */
     document.addEventListener("DOMContentLoaded", () => {
       const siteHeader = document.querySelector(".site-header");
@@ -1443,11 +1763,14 @@
       const copyButtons = document.querySelectorAll(".copy-ip-btn");
       const copyFeedback = document.getElementById("copy-feedback");
 
-      // 1. Sima, látható legördülő görgetés animáció minden belső (#...) linkhez
+      const viewHome = document.getElementById("view-home");
+      const viewRules = document.getElementById("view-rules");
+
+      // 1. Selymesen lágy görgetés animáció (Custom RAF Smooth Scroll)
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let activeScrollFrame = null;
 
-      const smoothScrollTo = (targetY, duration = 620) => {
+      const smoothScrollTo = (targetY, duration = 680) => {
         if (activeScrollFrame !== null) {
           cancelAnimationFrame(activeScrollFrame);
         }
@@ -1457,20 +1780,17 @@
           return;
         }
 
-        const startY = window.scrollY;
+        const startY = window.pageYOffset || document.documentElement.scrollTop;
         const distance = targetY - startY;
-        if (Math.abs(distance) < 2) {
-          return;
-        }
+        if (Math.abs(distance) < 2) return;
 
         let startTime = null;
+        // Kifinomult cubic-bezier gyorsulás-lassulás görbe
         const easeInOutCubic = (t) =>
           t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         const step = (timestamp) => {
-          if (startTime === null) {
-            startTime = timestamp;
-          }
+          if (startTime === null) startTime = timestamp;
           const elapsed = timestamp - startTime;
           const progress = Math.min(elapsed / duration, 1);
           window.scrollTo(0, startY + distance * easeInOutCubic(progress));
@@ -1485,6 +1805,24 @@
         activeScrollFrame = requestAnimationFrame(step);
       };
 
+      // 2. Kétoldalas Nézetváltó Router (#szabalyzat vs #fooldal)
+      const handleRouting = () => {
+        const hash = window.location.hash.toLowerCase();
+        if (hash === "#szabalyzat") {
+          viewHome.style.display = "none";
+          viewRules.style.display = "block";
+          window.scrollTo(0, 0);
+          document.title = "Szabályzat — GalaxySMP Paper 1.21.11";
+        } else {
+          viewRules.style.display = "none";
+          viewHome.style.display = "block";
+          document.title = "GalaxySMP — Paper 1.21.11 MaceSMP Szerver";
+        }
+      };
+
+      window.addEventListener("hashchange", handleRouting);
+      handleRouting();
+
       const closeMenu = () => {
         if (!menuToggle || !mainNav) return;
         mainNav.classList.remove("is-open");
@@ -1493,33 +1831,52 @@
         menuToggle.setAttribute("aria-label", "Menü megnyitása");
       };
 
+      // 3. Menü és Belső Linkek Kattintáskezelője (Sima átúszással)
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (event) => {
           const href = anchor.getAttribute("href");
           if (!href || href === "#") return;
 
+          event.preventDefault();
           closeMenu();
 
+          // Szabályzatra váltás
+          if (href === "#szabalyzat") {
+            window.location.hash = "#szabalyzat";
+            return;
+          }
+
+          // Főoldali linkre kattintás
+          const isCurrentlyOnRules = window.location.hash.toLowerCase() === "#szabalyzat";
+          if (isCurrentlyOnRules) {
+            viewRules.style.display = "none";
+            viewHome.style.display = "block";
+            window.location.hash = href;
+          }
+
           if (href === "#fooldal") {
-            event.preventDefault();
+            if (isCurrentlyOnRules) {
+              window.location.hash = "#fooldal";
+            }
             smoothScrollTo(0);
             return;
           }
 
+          // Kívánt szekció megkeresése és odaúsztatás
           const targetEl = document.querySelector(href);
           if (targetEl) {
-            event.preventDefault();
-            const headerOffset = siteHeader ? siteHeader.offsetHeight + 8 : 74;
+            const headerOffset = siteHeader ? siteHeader.offsetHeight + 10 : 76;
             const targetY = Math.max(
               0,
-              targetEl.getBoundingClientRect().top + window.scrollY - headerOffset
+              targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset
             );
             smoothScrollTo(targetY);
+            history.pushState(null, "", href);
           }
         });
       });
 
-      // 2. Season visszaszámláló (1. Season nyitás: 2026. 12. 10. -> 2 hónap múlva: 2027. 02. 10. 16:00)
+      // 4. Season visszaszámláló (1. Season nyitás: 2026. 12. 10. -> 2 hónap múlva: 2027. 02. 10. 14:00)
       const initSeasonCountdown = () => {
         const daysEl = document.getElementById("cd-days");
         const hoursEl = document.getElementById("cd-hours");
@@ -1538,7 +1895,7 @@
           `${date.getFullYear()}. ${HU_MONTHS[date.getMonth()]} ${date.getDate()}.`;
 
         let seasonNumber = 1;
-        const targetDate = new Date("2027-02-10T16:00:00+01:00");
+        const targetDate = new Date("2027-02-10T14:00:00+01:00");
 
         const advanceToUpcomingSeason = () => {
           const now = Date.now();
@@ -1553,7 +1910,7 @@
                 : `Season ${seasonNumber} • 2 havonta váltás`;
           }
           if (targetDateEl) {
-            targetDateEl.textContent = `Következő Season: ${formatHuDate(targetDate)} 16:00 (2 havonta)`;
+            targetDateEl.textContent = `Következő Season: ${formatHuDate(targetDate)} 14:00 (2 havonta)`;
           }
         };
 
@@ -1584,7 +1941,7 @@
 
       initSeasonCountdown();
 
-      // 3. Mobilmenü nyitás / zárás
+      // 5. Mobilmenü nyitás / zárás
       if (menuToggle && mainNav) {
         menuToggle.addEventListener("click", () => {
           const willOpen = !mainNav.classList.contains("is-open");
@@ -1602,7 +1959,7 @@
         });
       }
 
-      // 4. IP-cím másolása vágólapra
+      // 6. IP-cím másolása vágólapra
       const copyTextToClipboard = async (text) => {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(text);
@@ -1664,6 +2021,23 @@
         });
       });
     });
+  </script>
+
+<!-- Selymes egérgörgő (Smooth Wheel Scroll) -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis({
+      duration: 0.9,         // 1.2 helyett 0.9 (gyorsabban, lendületesebben célba ér)
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1.25  // 1.0 helyett 1.25 (icipicivel gyorsabb és többet görget)
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
   </script>
 </body>
 </html>
