@@ -3,74 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GalaxySMP — Paper 1.21.11 GOD Mace & GOD Armor MaceSMP szerver előre generált négyzetes világokkal, okos hibernációval és 2 havonta változó Seasonokkal.">
+  <meta name="description" content="GalaxySMP - Paper 1.21.11 GOD Mace és GOD Armor MaceSMP szerver előre generált világokkal, automatikus ébresztéssel és 2 havonta induló szezonokkal.">
   <meta name="theme-color" content="#0c0d14">
-  <title>GalaxySMP — Paper 1.21.11 MaceSMP Szerver</title>
-
-  <!-- Kék Szaturnusz böngészőfül ikon (favicon) -->
+  <title>GalaxySMP - Paper 1.21.11 MaceSMP Szerver</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%2338BDF8'/%3E%3Cellipse cx='12' cy='12' rx='10.2' ry='3.2' transform='rotate(-24 12 12)' stroke='%2393C5FD' stroke-width='1.8'/%3E%3Cpath d='M6.98 14.24A5.5 5.5 0 0 1 17.02 9.76Z' fill='%2338BDF8'/%3E%3C/svg%3E">
-
-  <!-- Modern, letisztult sans-serif betűtípus -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
-    /* =========================================================
-       GalaxySMP — Beágyazott CSS3 stíluslap
-       Színpaletta: #0c0d14 / #131522 rétegek + #9483FF / #FB9AF2
-       ========================================================= */
     :root {
-      --bg-base: #0c0d14;
-      --bg-surface: #131522;
-      --bg-surface-2: #191c2e;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(148, 131, 255, 0.38);
-
-      --text-primary: #f4f5fa;
-      --text-secondary: #a7acc4;
-      --text-muted: #777d99;
-
-      --accent-purple: #9483ff;
-      --accent-purple-hover: #a698ff;
-      --accent-pink: #fb9af2;
-
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --container-max: 1120px;
+      --bg: #0c0d14;
+      --surface: #131522;
+      --surface-alt: #191c2e;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-glow: rgba(148, 131, 255, 0.36);
+      --ink: #f4f5fa;
+      --ink-dim: #a7acc4;
+      --ink-faint: #777d99;
+      --purple: #9483ff;
+      --purple-light: #a698ff;
+      --pink: #fb9af2;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       overflow-x: clip;
-      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg-base);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 80% 420px at 50% 0%, rgba(148, 131, 255, 0.14), transparent 72%),
+        radial-gradient(ellipse 75% 400px at 50% 0%, rgba(148, 131, 255, 0.14), transparent 72%),
         linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
       background-size: 100% 100%, 48px 48px, 48px 48px;
       background-repeat: no-repeat, repeat, repeat;
-      color: var(--text-primary);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.62;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
-    section[id],
-    header[id] {
-      scroll-margin-top: 76px;
+    section[id], header[id] {
+      scroll-margin-top: 78px;
     }
 
     a {
@@ -79,44 +59,37 @@
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      background-color: rgba(148, 131, 255, 0.12);
-      color: var(--accent-purple);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.89em;
+      background: rgba(148, 131, 255, 0.12);
+      color: var(--purple);
       padding: 2px 7px;
       border-radius: 6px;
       border: 1px solid rgba(148, 131, 255, 0.24);
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent-purple);
+      outline: 2px solid var(--purple);
       outline-offset: 3px;
     }
 
-    .container {
+    .wrap {
       width: 100%;
-      max-width: var(--container-max);
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    .icon {
-      flex-shrink: 0;
-    }
-
-    /* =========================================================
-       Felső navigációs sáv
-       ========================================================= */
-    .site-header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(12, 13, 20, 0.92);
+      background: rgba(12, 13, 20, 0.9);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-inner {
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -124,7 +97,7 @@
       height: 66px;
     }
 
-    .brand {
+    .logo {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -133,18 +106,18 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
+    .logo-box {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
+      width: 35px;
+      height: 35px;
       border-radius: 10px;
-      background-color: var(--bg-surface);
+      background: var(--surface);
       border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
-    .nav-links {
+    .nav-list {
       display: flex;
       align-items: center;
       gap: 24px;
@@ -153,30 +126,29 @@
       padding: 0;
     }
 
-    .nav-links a {
+    .nav-list a {
       font-size: 0.93rem;
       font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 0.18s ease;
+      color: var(--ink-dim);
+      transition: color 0.16s ease;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text-primary);
+    .nav-list a:hover {
+      color: var(--ink);
     }
 
-    .nav-links a.nav-highlight {
-      color: var(--accent-pink);
+    .nav-list a.rules-link {
+      color: var(--pink);
       font-weight: 700;
     }
 
-    .nav-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .menu-toggle {
+    .burger {
       display: none;
       flex-direction: column;
       justify-content: center;
@@ -184,50 +156,39 @@
       width: 40px;
       height: 40px;
       padding: 8px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .menu-bar {
+    .burger span {
       display: block;
       width: 100%;
       height: 2px;
-      background-color: var(--text-primary);
+      background: var(--ink);
       border-radius: 2px;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .menu-toggle.is-open .menu-bar:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .menu-toggle.is-open .menu-bar:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle.is-open .menu-bar:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    /* =========================================================
-       Gombok
-       ========================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 11px 18px;
-      border-radius: var(--radius-sm);
+      border-radius: 9px;
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 600;
       line-height: 1.2;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
       white-space: nowrap;
     }
 
@@ -235,174 +196,163 @@
       transform: translateY(1px);
     }
 
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.86rem;
+    .btn-small {
+      padding: 8px 13px;
+      font-size: 0.85rem;
     }
 
-    .btn-primary {
-      background-color: var(--accent-purple);
+    .btn-accent {
+      background: var(--purple);
       color: #0c0d14;
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-purple-hover);
+    .btn-accent:hover {
+      background: var(--purple-light);
     }
 
-    .btn-outline {
-      background-color: var(--bg-surface-2);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
+    .btn-dark {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-color: var(--line);
     }
 
-    .btn-outline:hover {
-      border-color: var(--border-accent);
-      background-color: #20243a;
+    .btn-dark:hover {
+      border-color: var(--line-glow);
+      background: #20243a;
     }
 
-    .btn.is-copied {
-      background-color: rgba(251, 154, 242, 0.16);
-      color: var(--accent-pink);
+    .btn.copied {
+      background: rgba(251, 154, 242, 0.16);
+      color: var(--pink);
       border-color: rgba(251, 154, 242, 0.45);
     }
 
-    /* =========================================================
-       Hero + Kiemelt IP csík + Season visszaszámláló
-       ========================================================= */
     .hero {
-      padding: 64px 0 44px;
+      padding: 62px 0 40px;
     }
 
-    .hero-top {
-      max-width: 780px;
+    .hero-head {
+      max-width: 760px;
       margin: 0 auto;
       text-align: center;
     }
 
-    .version-pill {
+    .tag-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.84rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-dim);
+      font-size: 0.83rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .status-dot {
+    .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: var(--accent-pink);
+      background: var(--pink);
     }
 
-    .hero-brand-title {
+    .hero-title {
       margin: 0 0 12px;
-      font-size: clamp(2.6rem, 6vw, 4.1rem);
+      font-size: clamp(2.65rem, 6vw, 4.15rem);
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.04em;
-      background: linear-gradient(100deg, #ffffff 25%, #9483ff 72%, #fb9af2 100%);
+      background: linear-gradient(102deg, #ffffff 24%, #9483ff 70%, #fb9af2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .hero-subtitle {
+    .hero-sub {
       margin: 0 auto 14px;
-      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.42rem);
       font-weight: 700;
-      color: var(--text-primary);
       letter-spacing: -0.02em;
     }
 
-    .hero-lead {
+    .hero-desc {
       margin: 0 auto;
-      max-width: 650px;
+      max-width: 635px;
       font-size: 1rem;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
     }
 
-    .server-strip {
-      margin-top: 36px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--accent-purple);
-      border-radius: var(--radius-lg);
+    .quick-bar {
+      margin-top: 38px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--purple);
+      border-radius: 18px;
       padding: 20px 24px;
       display: grid;
-      grid-template-columns: 1.55fr 0.85fr 1.05fr auto;
+      grid-template-columns: 1.6fr 0.8fr 1.05fr auto;
       gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
     }
 
-    .strip-item {
+    .qb-col {
       display: flex;
       flex-direction: column;
       gap: 4px;
       min-width: 0;
     }
 
-    .strip-divider {
+    .qb-sep {
       padding-left: 20px;
-      border-left: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--line);
     }
 
-    .strip-label {
-      font-size: 0.74rem;
+    .qb-label {
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--ink-faint);
     }
 
-    .strip-value {
+    .qb-val {
       font-size: 1.02rem;
       font-weight: 700;
-      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
-    .strip-ip-row {
+    .ip-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background-color: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
       padding: 6px 6px 6px 14px;
       margin-top: 2px;
     }
 
-    .strip-ip-code {
+    .ip-text {
       background: none;
       border: none;
       padding: 0;
-      color: var(--text-primary);
-      font-size: 0.98rem;
+      color: var(--ink);
+      font-size: 0.97rem;
       font-weight: 700;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .strip-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .season-strip {
-      margin-top: 16px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+    .season-box {
+      margin-top: 14px;
+      background: linear-gradient(95deg, rgba(19, 21, 34, 0.95), rgba(25, 28, 46, 0.85));
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 18px 24px;
       display: flex;
       align-items: center;
@@ -410,540 +360,505 @@
       gap: 20px;
     }
 
-    .season-meta {
+    .season-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
-    .season-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
+    .season-tag {
+      font-size: 0.77rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: var(--accent-pink);
+      color: var(--pink);
     }
 
-    .season-title {
+    .season-heading {
       margin: 0;
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
-    .season-sub {
+    .season-note {
       margin: 0;
       font-size: 0.88rem;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
     }
 
-    .countdown-grid {
+    .timer-row {
       display: grid;
-      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      grid-template-columns: repeat(4, minmax(66px, 1fr));
       gap: 10px;
       flex-shrink: 0;
     }
 
-    .cd-box {
-      background-color: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
+    .timer-cell {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
       padding: 10px 12px;
       text-align: center;
     }
 
-    .cd-num {
+    .timer-num {
       display: block;
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
-      color: var(--accent-purple);
+      color: var(--purple);
     }
 
-    .cd-unit {
+    .timer-unit {
       display: block;
       margin-top: 3px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--ink-faint);
     }
 
-    .copy-feedback {
+    .copy-msg {
       min-height: 1.4em;
       margin: 12px 0 0;
       text-align: center;
       font-size: 0.88rem;
       font-weight: 500;
-      color: var(--accent-pink);
+      color: var(--pink);
     }
 
-    /* =========================================================
-       Közös szekció és kártya elemek
-       ========================================================= */
-    .section {
+    .block {
       padding: 72px 0;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--line);
     }
 
-    .section-alt {
-      background-color: rgba(19, 21, 34, 0.45);
+    .block-tint {
+      background: rgba(19, 21, 34, 0.45);
     }
 
-    .section-header {
-      max-width: 670px;
-      margin-bottom: 36px;
+    .block-head {
+      max-width: 660px;
+      margin-bottom: 34px;
     }
 
-    .section-kicker {
+    .kicker {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--accent-pink);
+      color: var(--pink);
       margin-bottom: 8px;
     }
 
-    .section-header h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
+    .block-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.08rem);
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.025em;
     }
 
-    .section-desc {
+    .block-head p {
       margin: 0;
-      color: var(--text-secondary);
-      font-size: 0.98rem;
+      color: var(--ink-dim);
+      font-size: 0.97rem;
     }
 
-    .card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 26px;
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 25px;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .card:hover {
-      border-color: var(--border-accent);
+    .panel:hover {
+      border-color: var(--line-glow);
       transform: translateY(-2px);
     }
 
-    .card h3 {
+    .panel h3 {
       margin: 0 0 10px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
 
-    .card-text {
+    .panel p {
       margin: 0;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
       font-size: 0.94rem;
     }
 
-    /* =========================================================
-       Világok és négyzetes határok szekció
-       ========================================================= */
-    .worlds-grid {
+    .worlds-layout {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1.25fr 1fr 1fr;
       gap: 20px;
     }
 
-    .card-top {
+    .panel-featured {
+      border-color: rgba(148, 131, 255, 0.28);
+      background: linear-gradient(160deg, #16192a 0%, #131522 100%);
+    }
+
+    .panel-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .world-badge {
+    .pill {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
     }
 
-    .world-overworld {
-      background-color: rgba(148, 131, 255, 0.15);
-      color: var(--accent-purple);
-    }
+    .pill-purple { background: rgba(148, 131, 255, 0.15); color: var(--purple); }
+    .pill-pink { background: rgba(251, 154, 242, 0.15); color: var(--pink); }
+    .pill-light { background: rgba(167, 172, 196, 0.15); color: var(--ink); }
 
-    .world-nether {
-      background-color: rgba(251, 154, 242, 0.15);
-      color: var(--accent-pink);
-    }
-
-    .world-end {
-      background-color: rgba(167, 172, 196, 0.15);
-      color: var(--text-primary);
-    }
-
-    .border-shape {
+    .shape-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--ink-faint);
       font-weight: 600;
     }
 
-    .square-glyph {
-      display: inline-block;
+    .sq-dot {
       width: 10px;
       height: 10px;
-      border: 1.5px solid var(--accent-purple);
+      border: 1.5px solid var(--purple);
       border-radius: 2px;
     }
 
-    .world-radius {
+    .big-stat {
       margin: 0 0 4px;
-      font-size: 1.8rem;
+      font-size: 1.78rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.025em;
-      color: var(--text-primary);
     }
 
-    .world-radius span {
+    .big-stat span {
       font-size: 0.92rem;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
     }
 
-    .world-total {
+    .sub-stat {
       margin: 0 0 12px;
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--accent-purple);
+      color: var(--purple);
       font-variant-numeric: tabular-nums;
     }
 
-    .radius-bar {
+    .meter {
       height: 5px;
       width: 100%;
-      background-color: var(--bg-base);
+      background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 18px;
     }
 
-    .radius-fill {
+    .meter > div {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+      background: linear-gradient(90deg, var(--purple), var(--pink));
     }
 
-    .pregen-note {
+    .callout {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       margin-top: 22px;
-      padding: 16px 20px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-purple);
-      border-radius: var(--radius-sm);
-      color: var(--text-secondary);
-      font-size: 0.94rem;
+      padding: 15px 19px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--purple);
+      border-radius: 9px;
+      color: var(--ink-dim);
+      font-size: 0.93rem;
     }
 
-    .pregen-note svg {
+    .callout svg {
+      flex-shrink: 0;
       margin-top: 2px;
-      color: var(--accent-purple);
+      color: var(--purple);
     }
 
-    .pregen-note p {
-      margin: 0;
+    .callout strong {
+      color: var(--ink);
     }
 
-    .pregen-note strong {
-      color: var(--text-primary);
-    }
-
-    /* =========================================================
-       GOD Mace & GOD Armor rendszerek
-       ========================================================= */
-    .systems-grid {
+    .gear-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
-    .feature-list {
-      margin: 16px 0 0;
+    .clean-list {
+      margin: 15px 0 0;
       padding-left: 18px;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
       font-size: 0.93rem;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .feature-list strong {
-      color: var(--text-primary);
+    .clean-list strong {
+      color: var(--ink);
     }
 
-    .cmd-bar {
+    .cmd-strip {
       margin-top: 20px;
-      padding: 16px 20px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
+      padding: 15px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
       font-size: 0.92rem;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
     }
 
-    .cmd-bar strong {
-      color: var(--text-primary);
+    .cmd-strip strong {
+      color: var(--ink);
     }
 
-    /* =========================================================
-       Szerverinfó, nyitvatartás, Season és szabályok (2x2 rács)
-       ========================================================= */
-    .info-grid {
+    .info-layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 20px;
     }
 
-    .info-icon {
+    .info-layout .panel:nth-child(3) {
+      grid-column: 1 / 2;
+    }
+
+    .info-layout .panel:nth-child(4) {
+      grid-column: 2 / 3;
+      border-color: rgba(251, 154, 242, 0.25);
+    }
+
+    .icon-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
-      margin-bottom: 16px;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
       border-radius: 10px;
-      background-color: rgba(148, 131, 255, 0.12);
-      color: var(--accent-purple);
+      background: rgba(148, 131, 255, 0.12);
+      color: var(--purple);
       border: 1px solid rgba(148, 131, 255, 0.22);
     }
 
-    .info-icon-pink {
-      background-color: rgba(251, 154, 242, 0.12);
-      color: var(--accent-pink);
+    .icon-badge.pink {
+      background: rgba(251, 154, 242, 0.12);
+      color: var(--pink);
       border-color: rgba(251, 154, 242, 0.24);
     }
 
-    .rules-list {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .rules-wrap {
+      padding: 44px 0 80px;
     }
 
-    .rules-list strong {
-      color: var(--text-primary);
-    }
-
-    /* =========================================================
-       DEDIKÁLT SZABÁLYZAT OLDAL (2. Oldal nézet)
-       ========================================================= */
-    .rules-page {
-      padding: 48px 0 80px;
-    }
-
-    .rules-nav-back {
+    .back-row {
       margin-bottom: 24px;
     }
 
-    .rules-hero {
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto 52px;
+    .rules-intro {
+      max-width: 760px;
+      margin-bottom: 42px;
     }
 
-    .rules-hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+    .rules-intro h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       background: linear-gradient(100deg, #ffffff 30%, #9483ff 70%, #fb9af2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .rules-hero p {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      margin: 0 auto;
-      max-width: 680px;
+    .rules-intro p {
+      font-size: 1.02rem;
+      color: var(--ink-dim);
+      margin: 0;
     }
 
-    .rules-categories {
+    .rule-sections {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 26px;
     }
 
-    .rule-category-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    .rule-group {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 30px;
     }
 
-    .rule-category-header {
+    .rule-group-head {
       display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-subtle);
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .rule-cat-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      font-size: 1.25rem;
-      background-color: rgba(148, 131, 255, 0.12);
-      border: 1px solid rgba(148, 131, 255, 0.25);
-    }
-
-    .rule-category-header h2 {
+    .rule-group-head h2 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.015em;
     }
 
-    .rules-item-grid {
+    .rule-group-head span {
+      font-size: 0.9rem;
+      color: var(--ink-dim);
+    }
+
+    .rule-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
-    .rule-subitem {
-      background-color: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px;
+    .rule-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 19px;
     }
 
-    .rule-subitem h3 {
+    .rule-box h3 {
       margin: 0 0 8px;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 700;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .badge-allowed {
+    .st-ok, .st-no {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background-color: rgba(56, 189, 248, 0.16);
+      text-transform: uppercase;
+    }
+
+    .st-ok {
+      background: rgba(56, 189, 248, 0.15);
       color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      text-transform: uppercase;
+      border: 1px solid rgba(56, 189, 248, 0.34);
     }
 
-    .badge-forbidden {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background-color: rgba(251, 154, 242, 0.16);
-      color: var(--accent-pink);
-      border: 1px solid rgba(251, 154, 242, 0.35);
-      text-transform: uppercase;
+    .st-no {
+      background: rgba(251, 154, 242, 0.15);
+      color: var(--pink);
+      border: 1px solid rgba(251, 154, 242, 0.34);
     }
 
-    .rule-subitem p {
+    .rule-box p {
       margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
+      font-size: 0.91rem;
+      color: var(--ink-dim);
+      line-height: 1.56;
     }
 
-    .punishment-banner {
-      margin-top: 36px;
+    .sanction-box {
+      margin-top: 32px;
       background: linear-gradient(135deg, rgba(148, 131, 255, 0.08), rgba(251, 154, 242, 0.08));
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      text-align: center;
+      border: 1px solid var(--line-glow);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .punishment-banner h3 {
-      margin: 0 0 10px;
-      font-size: 1.3rem;
+    .sanction-text {
+      max-width: 680px;
+    }
+
+    .sanction-text h3 {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
       font-weight: 800;
     }
 
-    .punishment-banner p {
-      margin: 0 auto 20px;
-      max-width: 660px;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
+    .sanction-text p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.93rem;
     }
 
-    /* =========================================================
-       Csatlakozási szekció
-       ========================================================= */
-    .join-panel {
+    .join-card {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 32px;
       align-items: center;
       padding: 34px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
     }
 
-    .join-copy h2 {
+    .join-left h2 {
       margin: 0 0 10px;
       font-size: clamp(1.5rem, 2.8vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .steps-list {
+    .join-left > p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.96rem;
+    }
+
+    .steps {
       list-style: none;
       margin: 24px 0 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
-    .steps-list li {
+    .steps li {
       display: flex;
       align-items: flex-start;
       gap: 14px;
     }
 
-    .step-num {
+    .step-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -951,64 +866,61 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border-accent);
-      color: var(--accent-purple);
-      font-size: 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line-glow);
+      color: var(--purple);
+      font-size: 0.84rem;
       font-weight: 700;
       margin-top: 2px;
     }
 
-    .steps-list strong {
+    .steps strong {
       display: block;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 2px;
     }
 
-    .steps-list p {
+    .steps p {
       margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
+      font-size: 0.89rem;
+      color: var(--ink-dim);
     }
 
-    .join-cta-box {
-      padding: 26px;
-      background-color: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+    .join-right {
+      padding: 25px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
     }
 
-    .join-cta-title {
+    .join-right h3 {
       margin: 0 0 6px;
       font-size: 1.12rem;
       font-weight: 700;
     }
 
-    .join-cta-sub {
-      margin: 0 0 20px;
+    .join-right p {
+      margin: 0 0 18px;
       font-size: 0.9rem;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
     }
 
-    .join-buttons {
+    .stack-btns {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .join-buttons .btn {
+    .stack-btns .btn {
       width: 100%;
     }
 
-    /* =========================================================
-       Lábléc
-       ========================================================= */
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 28px 0;
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
     }
 
-    .footer-inner {
+    .footer-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1016,7 +928,7 @@
       gap: 16px;
     }
 
-    .footer-brand {
+    .footer-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1024,151 +936,66 @@
       font-size: 0.9rem;
     }
 
-    .footer-brand span {
-      color: var(--text-muted);
+    .footer-left span {
+      color: var(--ink-faint);
     }
 
-    .footer-links {
+    .footer-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 20px;
       font-size: 0.9rem;
-      color: var(--text-secondary);
+      color: var(--ink-dim);
     }
 
-    .footer-links a:hover {
-      color: var(--accent-purple);
+    .footer-nav a:hover {
+      color: var(--purple);
     }
 
-    /* =========================================================
-       Reszponzív nézet (Tablet és Mobil)
-       ========================================================= */
     @media (max-width: 960px) {
-      .server-strip {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .strip-divider {
-        padding-left: 0;
-        border-left: none;
-      }
-
-      .season-strip {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .worlds-grid,
-      .systems-grid,
-      .info-grid,
-      .rules-item-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .join-panel {
-        grid-template-columns: 1fr;
-        padding: 24px;
-      }
+      .quick-bar { grid-template-columns: 1fr 1fr; }
+      .qb-sep { padding-left: 0; border-left: none; }
+      .season-box { flex-direction: column; align-items: flex-start; }
+      .worlds-layout, .gear-grid, .info-layout, .rule-cards { grid-template-columns: 1fr; }
+      .info-layout .panel:nth-child(3), .info-layout .panel:nth-child(4) { grid-column: auto; }
+      .join-card { grid-template-columns: 1fr; padding: 24px; }
     }
 
     @media (max-width: 720px) {
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .main-nav {
+      .burger { display: inline-flex; }
+      .nav-wrap {
         position: absolute;
         top: 66px;
         left: 0;
         right: 0;
-        background-color: var(--bg-surface);
-        border-bottom: 1px solid var(--border-subtle);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
         padding: 16px 20px 20px;
         display: none;
       }
-
-      .main-nav.is-open {
-        display: block;
-      }
-
-      .nav-links {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-
-      .nav-links a {
-        display: block;
-        width: 100%;
-        padding: 4px 0;
-        font-size: 1rem;
-      }
-
-      .hero {
-        padding: 48px 0 36px;
-      }
-
-      .server-strip {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 16px;
-      }
-
-      .strip-actions {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .strip-actions .btn {
-        width: 100%;
-      }
-
-      .season-strip {
-        padding: 18px;
-      }
-
-      .countdown-grid {
-        width: 100%;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .cd-box {
-        padding: 8px 4px;
-      }
-
-      .cd-num {
-        font-size: 1.2rem;
-      }
-
-      .section {
-        padding: 52px 0;
-      }
-
-      .rule-category-card {
-        padding: 22px 18px;
-      }
+      .nav-wrap.open { display: block; }
+      .nav-list { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-list a { display: block; width: 100%; padding: 4px 0; font-size: 1rem; }
+      .hero { padding: 46px 0 34px; }
+      .quick-bar { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+      .quick-bar > .btn { width: 100%; }
+      .timer-row { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .timer-cell { padding: 8px 4px; }
+      .timer-num { font-size: 1.2rem; }
+      .block { padding: 52px 0; }
+      .rule-group { padding: 22px 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
-      html {
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Felső navigációs sáv -->
-  <header class="site-header" id="fooldal">
-    <div class="container nav-inner">
-      <a href="#fooldal" class="brand" aria-label="GalaxySMP főoldal">
-        <!-- Kék Szaturnusz logó ikon -->
-        <span class="brand-mark" aria-hidden="true">
+  <header class="topbar" id="fooldal">
+    <div class="wrap topbar-inner">
+      <a href="#fooldal" class="logo" aria-label="GalaxySMP főoldal">
+        <span class="logo-box" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <defs>
               <linearGradient id="saturn-planet" x1="6" y1="6" x2="18" y2="18" gradientUnits="userSpaceOnUse">
@@ -1190,247 +1017,215 @@
         <span>GalaxySMP</span>
       </a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Fő navigáció">
-        <ul class="nav-links">
-          <li><a href="#fooldal" class="nav-home-link">Főoldal</a></li>
-          <li><a href="#vilagok" class="nav-home-link">Világok</a></li>
-          <li><a href="#rendszerek" class="nav-home-link">Mace &amp; Armor</a></li>
-          <li><a href="#info" class="nav-home-link">Infó</a></li>
-          <li><a href="#szabalyzat" class="nav-highlight">Szabályzat</a></li>
-          <li><a href="#csatlakozas" class="nav-home-link">Csatlakozás</a></li>
+      <nav class="nav-wrap" id="nav-wrap" aria-label="Fő navigáció">
+        <ul class="nav-list">
+          <li><a href="#fooldal">Főoldal</a></li>
+          <li><a href="#vilagok">Világok</a></li>
+          <li><a href="#rendszerek">Mace &amp; Armor</a></li>
+          <li><a href="#info">Infó</a></li>
+          <li><a href="#szabalyzat" class="rules-link">Szabályzat</a></li>
+          <li><a href="#csatlakozas">Csatlakozás</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="btn btn-outline btn-sm copy-ip-btn" data-ip="galaxysmp.mcshost.com">
-          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="topbar-right">
+        <button type="button" class="btn btn-dark btn-small copy-btn" data-ip="galaxysmp.mcshost.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span class="copy-label">IP másolása</span>
+          <span class="copy-txt">IP másolása</span>
         </button>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-controls="main-nav"
-          aria-expanded="false"
-          aria-label="Menü megnyitása"
-        >
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
+        <button type="button" class="burger" id="burger" aria-controls="nav-wrap" aria-expanded="false" aria-label="Menü megnyitása">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- =========================================================
-       1. OLDAL NÉZET: FŐOLDAL (Szerver bemutató, funkciók)
-       ========================================================= -->
-  <main id="view-home">
-    <!-- Fő szekció: GalaxySMP kiírás + IP csík + Season visszaszámláló -->
+  <main id="page-home">
     <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <div class="version-pill">
-            <span class="status-dot" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="hero-head">
+          <div class="tag-pill">
+            <span class="dot" aria-hidden="true"></span>
             <span>Paper 1.21.11 • MaceSMP • Java Edition</span>
           </div>
-
-          <h1 class="hero-brand-title">GalaxySMP</h1>
-          <p class="hero-subtitle">Fejleszthető GOD Mace és rituálés GOD Armor SMP szerver.</p>
-          <p class="hero-lead">
-            Nem sima vanilla survival: kezdő Mace-szel indulsz, amit harccal egészen God szintig
-            fejleszthetsz, miközben a legendás GOD Armorért tűzgyűrűs rituáléban kell helytállnod.
+          <h1 class="hero-title">GalaxySMP</h1>
+          <p class="hero-sub">Fejleszthető GOD Mace és rituálés GOD Armor SMP szerver.</p>
+          <p class="hero-desc">
+            Nem sima vanilla survival: kezdő Mace-szel indulsz, amit játékosok legyőzésével egészen God szintig húzhatsz fel, a legendás GOD Armorért pedig tűzgyűrűs rituáléban kell helytállnod.
           </p>
         </div>
 
-        <!-- Vastagabb kiemelt sáv közvetlenül a GalaxySMP kiírás alatt -->
-        <div class="server-strip" aria-label="Gyors csatlakozás és szerver adatok">
-          <div class="strip-item">
-            <span class="strip-label">Szerver IP-cím</span>
-            <div class="strip-ip-row">
-              <code class="strip-ip-code" id="server-ip">galaxysmp.mcshost.com</code>
-              <button type="button" class="btn btn-primary btn-sm copy-ip-btn" data-ip="galaxysmp.mcshost.com">
-                <span class="copy-label">Másolás</span>
+        <div class="quick-bar" aria-label="Szerver csatlakozási adatok">
+          <div class="qb-col">
+            <span class="qb-label">Szerver IP-cím</span>
+            <div class="ip-box">
+              <code class="ip-text">galaxysmp.mcshost.com</code>
+              <button type="button" class="btn btn-accent btn-small copy-btn" data-ip="galaxysmp.mcshost.com">
+                <span class="copy-txt">Másolás</span>
               </button>
             </div>
           </div>
 
-          <div class="strip-item strip-divider">
-            <span class="strip-label">Verzió</span>
-            <span class="strip-value">Paper 1.21.11</span>
+          <div class="qb-col qb-sep">
+            <span class="qb-label">Verzió</span>
+            <span class="qb-val">Paper 1.21.11</span>
           </div>
 
-          <div class="strip-item strip-divider">
-            <span class="strip-label">Napi üzemidő</span>
-            <span class="strip-value">14:00 – 22:00 (Auto-Wake)</span>
+          <div class="qb-col qb-sep">
+            <span class="qb-label">Napi üzemidő</span>
+            <span class="qb-val">14:00 – 22:00 (Auto-Wake)</span>
           </div>
 
-          <div class="strip-actions">
-            <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              Discord szerver
-              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7"></path>
-                <path d="M7 7h10v10"></path>
-              </svg>
-            </a>
-          </div>
+          <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+            Discord szerver
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
         </div>
 
-        <!-- Season váltás visszaszámláló sáv (2 havonta) -->
-        <div class="season-strip" aria-label="Season váltás visszaszámláló">
-          <div class="season-meta">
-            <span class="season-badge" id="season-current-label">Season 1 • Nyitás: 2026. 12. 10.</span>
-            <p class="season-title">Következő Season váltásig hátralévő idő</p>
-            <p class="season-sub" id="season-target-date">Következő Season: 2027. február 10. 14:00 (2 havonta)</p>
+        <div class="season-box" aria-label="Season visszaszámláló">
+          <div class="season-info">
+            <span class="season-tag" id="season-badge">Season 1 • Nyitás: 2026. 12. 10.</span>
+            <p class="season-heading">Következő Season váltásig hátralévő idő</p>
+            <p class="season-note" id="season-date">Következő Season: 2027. február 10. 14:00 (2 havonta)</p>
           </div>
 
-          <div class="countdown-grid" aria-live="off">
-            <div class="cd-box">
-              <span class="cd-num" id="cd-days">--</span>
-              <span class="cd-unit">Nap</span>
+          <div class="timer-row" aria-live="off">
+            <div class="timer-cell">
+              <span class="timer-num" id="t-days">--</span>
+              <span class="timer-unit">Nap</span>
             </div>
-            <div class="cd-box">
-              <span class="cd-num" id="cd-hours">--</span>
-              <span class="cd-unit">Óra</span>
+            <div class="timer-cell">
+              <span class="timer-num" id="t-hours">--</span>
+              <span class="timer-unit">Óra</span>
             </div>
-            <div class="cd-box">
-              <span class="cd-num" id="cd-mins">--</span>
-              <span class="cd-unit">Perc</span>
+            <div class="timer-cell">
+              <span class="timer-num" id="t-mins">--</span>
+              <span class="timer-unit">Perc</span>
             </div>
-            <div class="cd-box">
-              <span class="cd-num" id="cd-secs">--</span>
-              <span class="cd-unit">Mp</span>
+            <div class="timer-cell">
+              <span class="timer-num" id="t-secs">--</span>
+              <span class="timer-unit">Mp</span>
             </div>
           </div>
         </div>
 
-        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        <p class="copy-msg" id="copy-msg" role="status" aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- Világok és négyzetes határok szekció -->
-    <section class="section" id="vilagok">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Világok és határok</span>
+    <section class="block" id="vilagok">
+      <div class="wrap">
+        <div class="block-head">
+          <span class="kicker">Világok és határok</span>
           <h2>Három világ, négyzetes határokkal</h2>
-          <p class="section-desc">
-            Mindhárom dimenzió középpontja a <code>0, 0</code> koordináta, négyzetes World Borderrel
-            és előre generált területekkel — így PvP és felfedezés közben sem szaggat a szerver.
+          <p>
+            Mindhárom dimenzió középpontja a <code>0, 0</code> koordináta, négyzetes World Borderrel és előre generált területekkel, így harc és felfedezés közben sem laggol be a szerver.
           </p>
         </div>
 
-        <div class="worlds-grid">
-          <article class="card">
-            <div class="card-top">
-              <span class="world-badge world-overworld">Fővilág</span>
-              <span class="border-shape"><span class="square-glyph" aria-hidden="true"></span> Négyzetes határ</span>
+        <div class="worlds-layout">
+          <article class="panel panel-featured">
+            <div class="panel-top">
+              <span class="pill pill-purple">Fővilág</span>
+              <span class="shape-tag"><span class="sq-dot" aria-hidden="true"></span> Négyzetes határ</span>
             </div>
             <h3>Overworld</h3>
-            <p class="world-radius">8 500 <span>blokk sugár</span></p>
-            <p class="world-total">Teljes terület: 17 000 × 17 000 blokk</p>
-            <p class="card-text">
-              Bőséges, jól bejárható játéktér a bázisoknak, rejtett raktáraknak és rituáléknak,
-              előre betöltött chunkokkal.
+            <p class="big-stat">8 500 <span>blokk sugár</span></p>
+            <p class="sub-stat">Teljes terület: 17 000 × 17 000 blokk</p>
+            <p>
+              Bőséges, jól bejárható játéktér a bázisoknak, rejtett raktáraknak és rituáléknak, előre betöltött chunkokkal.
             </p>
-            <div class="radius-bar" aria-hidden="true">
-              <div class="radius-fill" style="width: 100%;"></div>
-            </div>
+            <div class="meter" aria-hidden="true"><div style="width: 100%;"></div></div>
           </article>
 
-          <article class="card">
-            <div class="card-top">
-              <span class="world-badge world-nether">Alvilág</span>
-              <span class="border-shape"><span class="square-glyph" aria-hidden="true"></span> Négyzetes határ</span>
+          <article class="panel">
+            <div class="panel-top">
+              <span class="pill pill-pink">Alvilág</span>
+              <span class="shape-tag"><span class="sq-dot" aria-hidden="true"></span> Négyzetes határ</span>
             </div>
             <h3>Nether</h3>
-            <p class="world-radius">3 000 <span>blokk sugár</span></p>
-            <p class="world-total">Teljes terület: 6 000 × 6 000 blokk</p>
-            <p class="card-text">
-              6 000 × 6 000 blokkos négyzetes Nether — gyors útvonalakhoz, Netherite-hoz és
-              erőforrásgyűjtéshez.
+            <p class="big-stat">3 000 <span>blokk sugár</span></p>
+            <p class="sub-stat">Teljes terület: 6 000 × 6 000 blokk</p>
+            <p>
+              6 000 × 6 000 blokkos négyzetes Nether a gyors közlekedéshez, Netherite-hoz és nyersanyag-farmoláshoz.
             </p>
-            <div class="radius-bar" aria-hidden="true">
-              <div class="radius-fill" style="width: 35%;"></div>
-            </div>
+            <div class="meter" aria-hidden="true"><div style="width: 35%;"></div></div>
           </article>
 
-          <article class="card">
-            <div class="card-top">
-              <span class="world-badge world-end">Végzet</span>
-              <span class="border-shape"><span class="square-glyph" aria-hidden="true"></span> Négyzetes határ</span>
+          <article class="panel">
+            <div class="panel-top">
+              <span class="pill pill-light">Végzet</span>
+              <span class="shape-tag"><span class="sq-dot" aria-hidden="true"></span> Négyzetes határ</span>
             </div>
             <h3>The End</h3>
-            <p class="world-radius">3 000 <span>blokk sugár</span></p>
-            <p class="world-total">Teljes terület: 6 000 × 6 000 blokk</p>
-            <p class="card-text">
-              6 000 × 6 000 blokkos előre generált külső szigetek End városokkal, elytrákkal és
-              shulkerekkel.
+            <p class="big-stat">3 000 <span>blokk sugár</span></p>
+            <p class="sub-stat">Teljes terület: 6 000 × 6 000 blokk</p>
+            <p>
+              6 000 × 6 000 blokkos előre generált külső szigetek End városokkal, elytrákkal és shulkerekkel.
             </p>
-            <div class="radius-bar" aria-hidden="true">
-              <div class="radius-fill" style="width: 35%;"></div>
-            </div>
+            <div class="meter" aria-hidden="true"><div style="width: 35%;"></div></div>
           </article>
         </div>
 
-        <div class="pregen-note">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="callout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="16" x2="12" y2="12"></line>
             <line x1="12" y1="8" x2="12.01" y2="8"></line>
           </svg>
-          <p>
-            <strong>Előre generált világok:</strong> Mivel mindegyik négyzetes világ előre generált,
-            a szervernek játék közben nem kell új chunkokat számolnia, így a TPS stabil marad.
-          </p>
+          <div>
+            <strong>Előre generált világok:</strong> Mivel mindegyik négyzetes világ előre le van generálva, a szervernek játék közben nem kell új chunkokat számolnia, így a TPS stabil marad.
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- GOD Mace és GOD Armor rendszerek -->
-    <section class="section section-alt" id="rendszerek">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Egyedi rendszerek</span>
+    <section class="block block-tint" id="rendszerek">
+      <div class="wrap">
+        <div class="block-head">
+          <span class="kicker">Egyedi rendszerek</span>
           <h2>GOD Mace &amp; GOD Armor</h2>
-          <p class="section-desc">
-            A szerveren két fő rendszerre épül a fejlődés és a PvP: a 9 szintes fejlődő Mace-re,
-            valamint a rituáléval megszerezhető, egyedi képességekkel teli GOD Armor szettre.
+          <p>
+            A szerveren két fő dolog köré épül a fejlődés és a PvP: a 9 szintes fejlődő Mace-re, illetve a rituáléval összerakható, különleges képességeket adó GOD Armor szettre.
           </p>
         </div>
 
-        <div class="systems-grid">
-          <article class="card">
-            <div class="card-top">
-              <span class="world-badge world-overworld">9 Szint</span>
-              <span class="border-shape">Egyedi Resource Pack</span>
+        <div class="gear-grid">
+          <article class="panel">
+            <div class="panel-top">
+              <span class="pill pill-purple">9 Szint</span>
+              <span class="shape-tag">Egyedi Resource Pack</span>
             </div>
             <h3>Fejleszthető GOD Mace</h3>
-            <p class="card-text">
-              Csatlakozáskor kapsz egy 1. szintű Fa Mace-t, ami saját textúrával rendelkezik és
-              játékosok megölésével fejlődik:
+            <p>
+              Belépéskor kapsz egy 1. szintű Fa Mace-t saját textúrával, ami más játékosok megölésével lép szintet:
             </p>
-            <ul class="feature-list">
+            <ul class="clean-list">
               <li><strong>9 szint:</strong> Fa ➔ Kő ➔ Arany ➔ Vas ➔ Gyémánt ➔ Kvarc ➔ Netherite ➔ Rubin ➔ <strong>God Mace</strong>.</li>
               <li><strong>Erősödő bónuszok:</strong> magasabb szinten erősebb enchantok (Density, Breach, Wind Burst, Fire Aspect) és passzív effektek kézben tartva.</li>
               <li><strong>Lélekkötött (Soulbound):</strong> nem dobható el, nem tehető ládába, csak PvP halál esetén csökken 1 szintet (min. 1. szint).</li>
             </ul>
           </article>
 
-          <article class="card">
-            <div class="card-top">
-              <span class="world-badge world-nether">Rituáléval craftolható</span>
-              <span class="border-shape"><code>/recipes</code></span>
+          <article class="panel">
+            <div class="panel-top">
+              <span class="pill pill-pink">Rituáléval craftolható</span>
+              <span class="shape-tag"><code>/recipes</code></span>
             </div>
             <h3>GOD Armor Szett</h3>
-            <p class="card-text">
+            <p>
               <strong>Bármelyik darab van nálad</strong> (felvéve vagy az inventorydban), azonnal megkapod az <strong>örök Glowing körvonalat</strong> és a <strong>`[GOD]` rangot</strong>! (Kivéve a sisak 15 mp-es láthatatlansága alatt).
             </p>
-            <ul class="feature-list">
+            <ul class="clean-list">
               <li><strong>Sisak (Health Boost V):</strong> <code>F</code> gombbal 15 mp teljes láthatatlanság (a Glowing is eltűnik! 15 perc cd).</li>
               <li><strong>Mellvért (Resistance II):</strong> <code>Shift + F</code> villámcsapás a célzott blokkra (10 mp cd).</li>
               <li><strong>Nadrág (Strength II):</strong> <code>Shift + Q</code> 10 mp Player Tracker körvonal (60 mp cd).</li>
@@ -1439,7 +1234,7 @@
           </article>
         </div>
 
-        <div class="cmd-bar">
+        <div class="cmd-strip">
           <strong>Fontos parancsok:</strong>
           <span><code>/recipes</code> GOD Armor receptek megtekintése</span>
           <span>•</span>
@@ -1448,34 +1243,33 @@
       </div>
     </section>
 
-    <!-- Szerverinfó, nyitvatartás, Season és szabályok -->
-    <section class="section" id="info">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Szerverinfó és működés</span>
+    <section class="block" id="info">
+      <div class="wrap">
+        <div class="block-head">
+          <span class="kicker">Szerverinfó és működés</span>
           <h2>Nyitvatartás, Season és alapelvek</h2>
-          <p class="section-desc">
-            Őszinte, egyszerű működés: mikor indul a szerver, hogyan ébresztheted fel magadnak, és hogyan működnek a szezonok.
+          <p>
+            Mikor megy a szerver, hogyan keltheted fel magadnak, és mikor jön a következő szezon.
           </p>
         </div>
 
-        <div class="info-grid">
-          <article class="card">
-            <div class="info-icon info-icon-pink" aria-hidden="true">
+        <div class="info-layout">
+          <article class="panel">
+            <div class="icon-badge pink" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </div>
             <h3>14:00 – 22:00 aktív időszak (Auto-Wake)</h3>
-            <p class="card-text">
+            <p>
               A szerver <strong>14:00-kor magától elindul</strong> és 2 óránként kap automatikus ébresztést egészen 22:00-ig. 
-              <strong>Kezdőbarát hibernáció:</strong> ha a szerver aludna, nem kell senkinek szólnod — <strong>elég rányomnod a belépésre a játékban</strong>, és 30 másodperc alatt magától felébred alád!
+              <strong>Kezdőbarát hibernáció:</strong> ha a szerver épp aludna, nem kell senkinek szólnod, <strong>elég rányomnod a belépésre a játékban</strong>, és 30 másodperc alatt magától felébred alád!
             </p>
           </article>
 
-          <article class="card">
-            <div class="info-icon info-icon-pink" aria-hidden="true">
+          <article class="panel">
+            <div class="icon-badge pink" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -1484,15 +1278,15 @@
               </svg>
             </div>
             <h3>2 havonta Season váltás</h3>
-            <p class="card-text">
+            <p>
               A szerver <strong>2026. december 10-én</strong> indult el az 1. Seasonnal. 
-              <strong>2 havonta</strong> teljesen tiszta lapot kap mindenki, így a következő Season
+              <strong>2 havonta</strong> teljesen tiszta lapot kap mindenki, így a következő Season 
               <strong>2027. február 10-én 14:00-kor</strong> veszi kezdetét!
             </p>
           </article>
 
-          <article class="card">
-            <div class="info-icon" aria-hidden="true">
+          <article class="panel">
+            <div class="icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path>
                 <path d="M13 19l6-6"></path>
@@ -1501,58 +1295,56 @@
               </svg>
             </div>
             <h3>Griefelni és PvP-zni szabad!</h3>
-            <p class="card-text">
-              Ez egy hamisítatlan MaceSMP: <strong>a bázisok lerablása, felrobbantása és a griefelés teljesen megengedett!</strong> 
-              Építs rejtett bunkert, védd a ládáidat, és légy óvatos, kiben bízol meg.
+            <p>
+              Ez egy valódi MaceSMP: <strong>a bázisok lerablása, felrobbantása és a griefelés teljesen megengedett!</strong> 
+              Építs rejtett bunkert, védd a ládáidat, és gondold meg jól, kiben bízol meg.
             </p>
           </article>
 
-          <article class="card">
-            <div class="info-icon" aria-hidden="true">
+          <article class="panel">
+            <div class="icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
             <h3>Szigorú határok</h3>
-            <ul class="rules-list">
+            <ul class="clean-list">
               <li><strong>Cheat &amp; X-ray tilos:</strong> hack kliensek és botok azonnali bant vonnak maguk után. (Kizárólag alap FullBright engedélyezett, Water Vision tilos!).</li>
               <li><strong>Kill-farm tilos:</strong> csapattárs vagy saját fiók ölésével szintet farmolni tilos (45 perces cooldown + IP védelem működik).</li>
-              <li><a href="#szabalyzat" style="color: var(--accent-pink); font-weight: 700; text-decoration: underline;">Olvasd el a teljes szabályzatot ide kattintva ➔</a></li>
+              <li><a href="#szabalyzat" style="color: var(--pink); font-weight: 700; text-decoration: underline;">Olvasd el a teljes szabályzatot ide kattintva ➔</a></li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Csatlakozási lépések -->
-    <section class="section section-alt" id="csatlakozas">
-      <div class="container">
-        <div class="join-panel">
-          <div class="join-copy">
-            <span class="section-kicker">Csatlakozás</span>
+    <section class="block block-tint" id="csatlakozas">
+      <div class="wrap">
+        <div class="join-card">
+          <div class="join-left">
+            <span class="kicker">Csatlakozás</span>
             <h2>Így tudsz fellépni a szerverre</h2>
-            <p class="section-desc">
-              Elég a gyári Minecraft Java Edition 1.21.11 — az egyedi Mace textúrákat a szerver
-              automatikusan letölti belépéskor.
+            <p>
+              Elég a sima Minecraft Java Edition 1.21.11, az egyedi Mace textúrákat a szerver automatikusan letölti belépéskor.
             </p>
 
-            <ol class="steps-list">
+            <ol class="steps">
               <li>
-                <span class="step-num">1</span>
+                <span class="step-badge">1</span>
                 <div>
                   <strong>Indítsd el a Minecraft 1.21.11-et</strong>
                   <p>A Java Edition indítóban válaszd az 1.21.11-es verziót.</p>
                 </div>
               </li>
               <li>
-                <span class="step-num">2</span>
+                <span class="step-badge">2</span>
                 <div>
                   <strong>Add hozzá a szervert és fogadd el a Resource Packot</strong>
                   <p>Szerver IP: <code>galaxysmp.mcshost.com</code></p>
                 </div>
               </li>
               <li>
-                <span class="step-num">3</span>
+                <span class="step-badge">3</span>
                 <div>
                   <strong>Lépj be a Discord szerverünkre</strong>
                   <p>Itt értesülsz az eseményekről, a Season váltásokról és a közösségről.</p>
@@ -1561,14 +1353,14 @@
             </ol>
           </div>
 
-          <div class="join-cta-box">
-            <p class="join-cta-title">Indulhat a MaceSMP?</p>
-            <p class="join-cta-sub">Másold ki az IP-t egyetlen kattintással, vagy ugorj be a Discordra!</p>
-            <div class="join-buttons">
-              <button type="button" class="btn btn-primary copy-ip-btn" data-ip="galaxysmp.mcshost.com">
-                <span class="copy-label">IP másolása: galaxysmp.mcshost.com</span>
+          <div class="join-right">
+            <h3>Indulhat a MaceSMP?</h3>
+            <p>Másold ki az IP-t egyetlen kattintással, vagy ugorj be a Discordra!</p>
+            <div class="stack-btns">
+              <button type="button" class="btn btn-accent copy-btn" data-ip="galaxysmp.mcshost.com">
+                <span class="copy-txt">IP másolása: galaxysmp.mcshost.com</span>
               </button>
-              <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
                 Discord megnyitása
               </a>
             </div>
@@ -1578,504 +1370,395 @@
     </section>
   </main>
 
-  <!-- =========================================================
-       2. OLDAL NÉZET: DEDIKÁLT SZABÁLYZAT OLDAL (#szabalyzat)
-       ========================================================= -->
-  <main id="view-rules" style="display: none;">
-    <div class="container rules-page">
-      <div class="rules-nav-back">
-        <a href="#fooldal" class="btn btn-outline btn-sm">
-          ← Vissza a főoldalra
-        </a>
+  <main id="page-rules" style="display: none;">
+    <div class="wrap rules-wrap">
+      <div class="back-row">
+        <a href="#fooldal" class="btn btn-dark btn-small">← Vissza a főoldalra</a>
       </div>
 
-      <header class="rules-hero">
-        <span class="section-kicker">Hivatalos Szabálykönyv</span>
+      <header class="rules-intro">
+        <span class="kicker">Hivatalos Szabálykönyv</span>
         <h1>GalaxySMP Szabályzat</h1>
         <p>
-          A szerverre való belépéssel automatikusan elfogadod az alábbi szabályokat. 
-          A szabályzat nem ismerete nem mentesít a büntetés alól! A célunk a vérpezsdítő, élvezetes és tiszta verseny.
+          A szerverre való belépéssel automatikusan elfogadod az alábbi szabályokat. A szabályzat nem ismerete nem mentesít a büntetés alól! A célunk a tiszta, élvezetes verseny.
         </p>
       </header>
 
-      <div class="rules-categories">
-        <!-- 1. Kategória: Fair Play & Kliensek -->
-        <article class="rule-category-card">
-          <div class="rule-category-header">
-            <span class="rule-cat-badge">🛡️</span>
-            <div>
-              <h2>1. Csalások, Kliensek és Látási Segédeszközök</h2>
-              <span class="section-desc">Minden olyan modifikáció, ami nem a tiszta játékot szolgálja, szigorúan tilos.</span>
-            </div>
+      <div class="rule-sections">
+        <article class="rule-group">
+          <div class="rule-group-head">
+            <h2>1. Csalások, Kliensek és Látási Segédeszközök</h2>
+            <span>Minden olyan modifikáció tilos, ami előnyt ad a tiszta játékkal szemben.</span>
           </div>
-          <div class="rules-item-grid">
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Engedélyezett</span> Alap FullBright (Gamma)</h3>
+          <div class="rule-cards">
+            <div class="rule-box">
+              <h3><span class="st-ok">Engedélyezett</span> Alap FullBright (Gamma)</h3>
               <p>Egyedül az <strong>alapértelmezett FullBright</strong> (alap éjszakai látás / fényerő felhúzása) engedélyezett, hogy lásd a sötét barlangokat fáklyák nélkül is.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Szigorúan Tilos</span> Water Vision, Lava Vision &amp; X-Ray</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Szigorúan Tilos</span> Water Vision, Lava Vision &amp; X-Ray</h3>
               <p>Szigorúan tilos bármilyen <strong>Water Vision</strong> (amivel kitisztul a víz alatti látás és átlátsz a vizeken), Lava Vision, Conduit exploit vagy X-Ray textúra/mod használata!</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Hack kliensek és modulok</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Hack kliensek és modulok</h3>
               <p>KillAura, Auto-Totem, Baritone, Fly, Speed, Reach és bármely más nem vanilla játékmechanikát biztosító kliens (Meteor, Aristois, Wurst stb.) <strong>azonnali végleges kitiltást</strong> von maga után.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Bugkihasználás és Dupe</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Bugkihasználás és Dupe</h3>
               <p>Minden duplikálási (dupe) módszer és hiba kihasználása tilos. Ha hibát találsz, kötelességed azonnal jelenteni Discordon (jutalomban részesülsz érte!).</p>
             </div>
           </div>
         </article>
 
-        <!-- 2. Kategória: MaceSMP & Kill-Farm védelem -->
-        <article class="rule-category-card">
-          <div class="rule-category-header">
-            <span class="rule-cat-badge">⚡</span>
-            <div>
-              <h2>2. MaceSMP &amp; Fejlődési Szabályok</h2>
-              <span class="section-desc">A fegyvered fejlesztése a harcról és a becsületről szól, nem a trükközésről.</span>
-            </div>
+        <article class="rule-group">
+          <div class="rule-group-head">
+            <h2>2. MaceSMP &amp; Fejlődési Szabályok</h2>
+            <span>A fegyvered fejlesztése a harcról szól, nem az összebeszélt farmolásról.</span>
           </div>
-          <div class="rules-item-grid">
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Szigorúan tilos</span> Kill-farmolás (Csapattárs / Alt)</h3>
+          <div class="rule-cards">
+            <div class="rule-box">
+              <h3><span class="st-no">Szigorúan tilos</span> Kill-farmolás (Csapattárs / Alt)</h3>
               <p>Szigorúan tilos csapattársak, barátok vagy saját másodlagos (alt) fiókok megbeszélt, sorozatos leölésével szintezni a Mace-t. A szerveren <strong>45 perces áldozat-cooldown</strong> és <strong>azonos IP-cím védelem</strong> fut. Ennek kijátszása (pl. VPN) azonnali 1. szintre való visszaminősítést és bant von maga után!</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Rendszer</span> Lélekkötött (Soulbound) Mace</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Rendszer</span> Lélekkötött (Soulbound) Mace</h3>
               <p>A Mace nem dobható el és nem tárolható külső dobozokban (láda, bundle, díszített váza). Halálkor nem veszik el, de PvP halál esetén <strong>veszít 1 szintet</strong>. Tilos megkísérelni a fegyvert mechanikai hibákkal átadni másnak.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Rendszer</span> Üllő védelem</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Rendszer</span> Üllő védelem</h3>
               <p>A Mace nevét és tulajdonságait a szerver védi az üllőn. Nem nevezheted át úgy, hogy megtévessz vele más játékosokat a valós szintedről.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Engedélyezett</span> Legitim PvP vadászat</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Engedélyezett</span> Legitim PvP vadászat</h3>
               <p>Bárkit megtámadhatsz a világban! Ha egy legitim harcban győzöl le egy játékost a vadonban, a Mace-ed szintet lép és azonnal megkapja az új szinthez járó bónuszokat és enchantokat.</p>
             </div>
           </div>
         </article>
 
-        <!-- 3. Kategória: GOD Armor & Rituálék -->
-        <article class="rule-category-card">
-          <div class="rule-category-header">
-            <span class="rule-cat-badge">🔥</span>
-            <div>
-              <h2>3. GOD Armor, Örök Glowing és Rituálé Kódex</h2>
-              <span class="section-desc">Az isteni vértek megszerzése és viselése a szerver legveszélyesebb státusza.</span>
-            </div>
+        <article class="rule-group">
+          <div class="rule-group-head">
+            <h2>3. GOD Armor, Örök Glowing és Rituálé Kódex</h2>
+            <span>Az isteni vértek megszerzése és viselése a legnagyobb célponttá tesz a szerveren.</span>
           </div>
-          <div class="rules-item-grid">
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Rendszer</span> Bármelyik darab $\rightarrow$ Örök Glowing &amp; GOD Rang!</h3>
-              <p><strong>Bármilyen GOD Armor darab van nálad</strong> (akár felvéve, akár csak az inventorydban hordva), azonnal megkapod az <strong>örök Glowing (világító körvonal) effsocketet</strong> és a <strong>`[GOD]` rangot</strong>! Ez alól az egyetlen kivétel az a 15 másodperc, amikor a Sisakkal aktiválod a láthatatlanságot.</p>
+          <div class="rule-cards">
+            <div class="rule-box">
+              <h3><span class="st-ok">Rendszer</span> Bármelyik darab → Örök Glowing &amp; GOD Rang!</h3>
+              <p><strong>Bármilyen GOD Armor darab van nálad</strong> (akár felvéve, akár csak az inventorydban hordva), azonnal megkapod az <strong>örök Glowing (világító körvonal) effektet</strong> és a <strong>`[GOD]` rangot</strong>! Ez alól az egyetlen kivétel az a 15 másodperc, amikor a Sisakkal aktiválod a láthatatlanságot.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Játékmenet</span> A Rituálé megtámadása LEGÁLIS!</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Játékmenet</span> A Rituálé megtámadása LEGÁLIS!</h3>
               <p>Amikor valaki elindítja a GOD Armor készítését a <code>/recipes</code> menüből, a helyszínen egy <strong>20 blokkos tűzgyűrű és egy beacon</strong> jelenik meg. <strong>Minden játékosnak joga van odamenni, megzavarni a rituálét és megölni a készítőt</strong>, hogy megakadályozza az isteni vért megszületését!</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Rendszer</span> Rituálé kör elhagyása</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Rendszer</span> Rituálé kör elhagyása</h3>
               <p>A készítőnek a tűzkörön (20 blokkon) belül kell maradnia a visszaszámlálás végéig. Ha kilépsz a körből, vagy meghalsz közben, a rituálé megszakad és a nyersanyagok elvesznek.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Combat-Log (Harc közbeni kilépés)</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Combat-Log (Harc közbeni kilépés)</h3>
               <p>Tilos PvP harc, rablás vagy rituálé-támadás közben kilépni a szerverről az értékeid megmentése érdekében.</p>
             </div>
           </div>
         </article>
 
-        <!-- 4. Kategória: Griefelés, Bázisok és Közösség -->
-        <article class="rule-category-card">
-          <div class="rule-category-header">
-            <span class="rule-cat-badge">⚔️</span>
-            <div>
-              <h2>4. Griefelés, Rablás és Közösségi Normák</h2>
-              <span class="section-desc">Szabad a harc és a rablás, de a tisztelet mindenkinek kijár.</span>
-            </div>
+        <article class="rule-group">
+          <div class="rule-group-head">
+            <h2>4. Griefelés, Rablás és Közösségi Normák</h2>
+            <span>Szabad a harc és a rablás, de a tisztelet mindenkinek kijár.</span>
           </div>
-          <div class="rules-item-grid">
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Engedélyezett</span> Griefelés és Rablás</h3>
+          <div class="rule-cards">
+            <div class="rule-box">
+              <h3><span class="st-ok">Engedélyezett</span> Griefelés és Rablás</h3>
               <p>A GalaxySMP egy veszélyes világ: <strong>más bázisát megtalálni, kifosztani és szétrombolni teljesen megengedett!</strong> Ne bízz senkiben vakon, a ládáidat és a kincseidet jól rejtsd el a föld alá vagy az End távoli részeire.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Spawn-Trapping (Végtelen ölőcsapdák)</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Spawn-Trapping (Végtelen ölőcsapdák)</h3>
               <p>Tilos a kezdőpontot (Spawn) vagy portálokat úgy beépíteni csapdákkal, hogy az újonnan belépő játékosnak esélye se legyen kijutni.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Toxikusság, Rasszizmus, Doxxing</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Toxikusság, Rasszizmus, Doxxing</h3>
               <p>A jókedvű rivalizálás belefér, de a valós életbeli fenyegetőzés, rasszizmus, gyűlöletbeszéd és a doxxing <strong>azonnali, végleges kitiltást</strong> von maga után.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Hirdetés és Spam</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Hirdetés és Spam</h3>
               <p>Más szerverek és külső Discord linkek hirdetése a chaten szigorúan tilos.</p>
             </div>
           </div>
         </article>
-      
 
-<!-- 5. Kategória: Discord Szerver Szabályzat -->
-        <article class="rule-category-card">
-          <div class="rule-category-header">
-            <span class="rule-cat-badge">💬</span>
-            <div>
-              <h2>5. Hivatalos Discord Szabályzat</h2>
-              <span class="section-desc">A GalaxySMP Discord szerverén elvárt közösségi normák és viselkedés.</span>
-            </div>
+        <article class="rule-group">
+          <div class="rule-group-head">
+            <h2>5. Hivatalos Discord Szabályzat</h2>
+            <span>A GalaxySMP Discord szerverén elvárt viselkedés.</span>
           </div>
-          <div class="rules-item-grid">
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Szigorúan Tilos</span> Zaklatás, Doxxing &amp; Fenyegetés</h3>
+          <div class="rule-cards">
+            <div class="rule-box">
+              <h3><span class="st-no">Szigorúan Tilos</span> Zaklatás, Doxxing &amp; Fenyegetés</h3>
               <p>Mások valós személyes adatainak (név, kép, lakcím, telefonszám) közzététele, valós életbeli fenyegetőzése vagy folyamatos zaklatása <strong>azonnali, végleges Discord és szerver kitiltást</strong> von maga után.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> Hirdetés és Privát Üzenetes Reklám</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> Hirdetés és Privát Üzenetes Reklám</h3>
               <p>Szigorúan tilos más Minecraft vagy Discord szerverek linkjeit közzétenni a csatornákon, illetve a tagokat privát üzenetben (DM reklám) felkeresni és toborozni.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-forbidden">Tilos</span> NSFW, 18+ és Veszélyes Tartalmak</h3>
+            <div class="rule-box">
+              <h3><span class="st-no">Tilos</span> NSFW, 18+ és Veszélyes Tartalmak</h3>
               <p>Minden felnőtt (18+), pornográf, gusztustalan, erőszakos tartalom, valamint gyanús fájlok, kártékony weboldalak és letöltési linkek küldése szigorúan tilos.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Etikett</span> Megfelelő Csatornahasználat &amp; Spam</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Etikett</span> Megfelelő Csatornahasználat &amp; Spam</h3>
               <p>Használd a csatornákat a rendeltetésüknek megfelelően! Kerüld az üzenetek, képek, gifek felesleges spammelését, a felesleges felkiáltójelezést és a Caps Lock túlzott használatát.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Etikett</span> Hangcsatornák (Voice) Szabályai</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Etikett</span> Hangcsatornák (Voice) Szabályai</h3>
               <p>A beszélgetős szobákban tilos a szándékos hangtorzító használata, a mikrofonba ordibálás (earrape), zene/hangok közvetítése mások zavarására, valamint a beszélgetések engedély nélküli rögzítése.</p>
             </div>
-            <div class="rule-subitem">
-              <h3><span class="badge-allowed">Segítség</span> Hibajelentés és Segítségkérés (Ticket)</h3>
+            <div class="rule-box">
+              <h3><span class="st-ok">Segítség</span> Hibajelentés és Segítségkérés (Ticket)</h3>
               <p>Ha kérdésed van, játékhibát találtál vagy szabályszegőt szeretnél jelenteni (képpel/videóval), nyiss egy <strong>Ticketet</strong>! Kérjük, ne zaklasd privátban az adminisztrátorokat.</p>
             </div>
           </div>
         </article>
       </div>
-      
-<!-- Büntetési tájékoztató -->
-      <div class="punishment-banner">
-        <h3>⚖️ Szankciók és Büntetési Tételek</h3>
-        <p>
-          A szabályszegés súlyosságától függően az adminisztrátorok az alábbi büntetéseket szabhatják ki:
-          <strong>Figyelmeztetés ➔ Mace szint levonás ➔ Felszerelés törlés ➔ Ideiglenes kitiltás (1-14 nap) ➔ Végleges ban.</strong>
-        </p>
-        <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+
+      <div class="sanction-box">
+        <div class="sanction-text">
+          <h3>Szankciók és Büntetési Tételek</h3>
+          <p>
+            A szabályszegés súlyosságától függően az adminisztrátorok az alábbi büntetéseket szabhatják ki:
+            <strong>Figyelmeztetés ➔ Mace szint levonás ➔ Felszerelés törlés ➔ Ideiglenes kitiltás (1-14 nap) ➔ Végleges ban.</strong>
+          </p>
+        </div>
+        <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
           Kérdésed vagy panaszod van? Írj Discordon!
         </a>
       </div>
     </div>
   </main>
 
-  <!-- Lábléc -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="footer-left">
         <strong>GalaxySMP</strong>
         <span>© 2026 GalaxySMP • Paper 1.21.11 MaceSMP</span>
       </div>
 
-      <div class="footer-links">
-        <a href="#fooldal" class="nav-home-link">Főoldal</a>
-        <a href="#vilagok" class="nav-home-link">Világok</a>
-        <a href="#rendszerek" class="nav-home-link">Mace &amp; Armor</a>
-        <a href="#szabalyzat" class="nav-highlight">Szabályzat</a>
+      <div class="footer-nav">
+        <a href="#fooldal">Főoldal</a>
+        <a href="#vilagok">Világok</a>
+        <a href="#rendszerek">Mace &amp; Armor</a>
+        <a href="#szabalyzat" style="color: var(--pink); font-weight: 700;">Szabályzat</a>
         <a href="https://discord.gg/KPTePjMASe" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script>
-    /* =========================================================
-       GalaxySMP — Beágyazott JavaScript
-       1) SPA Nézetváltó (#szabalyzat vs #fooldal)
-       2) Selymesen finom görgetés animáció (Smooth Scroll Engine)
-       3) 2 hónapos Season visszaszámláló (nyitás: 2026. 12. 10.)
-       4) IP-cím másolása vágólapra + mobilmenü kezelése
-       ========================================================= */
     document.addEventListener("DOMContentLoaded", () => {
-      const siteHeader = document.querySelector(".site-header");
-      const menuToggle = document.getElementById("menu-toggle");
-      const mainNav = document.getElementById("main-nav");
-      const copyButtons = document.querySelectorAll(".copy-ip-btn");
-      const copyFeedback = document.getElementById("copy-feedback");
+      const topbar = document.querySelector(".topbar");
+      const burger = document.getElementById("burger");
+      const navWrap = document.getElementById("nav-wrap");
+      const homeView = document.getElementById("page-home");
+      const rulesView = document.getElementById("page-rules");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const viewHome = document.getElementById("view-home");
-      const viewRules = document.getElementById("view-rules");
+      let lenis = null;
+      if (!reduceMotion && typeof Lenis !== "undefined") {
+        lenis = new Lenis({
+          duration: 0.9,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1.2
+        });
 
-      // 1. Selymesen lágy görgetés animáció (Custom RAF Smooth Scroll)
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let activeScrollFrame = null;
-
-      const smoothScrollTo = (targetY, duration = 680) => {
-        if (activeScrollFrame !== null) {
-          cancelAnimationFrame(activeScrollFrame);
-        }
-
-        if (prefersReducedMotion) {
-          window.scrollTo(0, targetY);
-          return;
-        }
-
-        const startY = window.pageYOffset || document.documentElement.scrollTop;
-        const distance = targetY - startY;
-        if (Math.abs(distance) < 2) return;
-
-        let startTime = null;
-        // Kifinomult cubic-bezier gyorsulás-lassulás görbe
-        const easeInOutCubic = (t) =>
-          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-        const step = (timestamp) => {
-          if (startTime === null) startTime = timestamp;
-          const elapsed = timestamp - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          window.scrollTo(0, startY + distance * easeInOutCubic(progress));
-
-          if (progress < 1) {
-            activeScrollFrame = requestAnimationFrame(step);
-          } else {
-            activeScrollFrame = null;
-          }
+        const loop = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(loop);
         };
+        requestAnimationFrame(loop);
+      }
 
-        activeScrollFrame = requestAnimationFrame(step);
-      };
-
-      // 2. Kétoldalas Nézetváltó Router (#szabalyzat vs #fooldal)
-      const handleRouting = () => {
-        const hash = window.location.hash.toLowerCase();
-        if (hash === "#szabalyzat") {
-          viewHome.style.display = "none";
-          viewRules.style.display = "block";
-          window.scrollTo(0, 0);
-          document.title = "Szabályzat — GalaxySMP Paper 1.21.11";
+      const jumpTo = (y) => {
+        if (lenis) {
+          lenis.scrollTo(y, { duration: 0.7 });
         } else {
-          viewRules.style.display = "none";
-          viewHome.style.display = "block";
-          document.title = "GalaxySMP — Paper 1.21.11 MaceSMP Szerver";
+          window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
         }
       };
 
-      window.addEventListener("hashchange", handleRouting);
-      handleRouting();
-
-      const closeMenu = () => {
-        if (!menuToggle || !mainNav) return;
-        mainNav.classList.remove("is-open");
-        menuToggle.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Menü megnyitása");
+      const syncRoute = () => {
+        const isRules = window.location.hash.toLowerCase() === "#szabalyzat";
+        homeView.style.display = isRules ? "none" : "block";
+        rulesView.style.display = isRules ? "block" : "none";
+        document.title = isRules
+          ? "Szabályzat - GalaxySMP Paper 1.21.11"
+          : "GalaxySMP - Paper 1.21.11 MaceSMP Szerver";
+        if (isRules) {
+          if (lenis) lenis.scrollTo(0, { immediate: true });
+          else window.scrollTo(0, 0);
+        }
       };
 
-      // 3. Menü és Belső Linkek Kattintáskezelője (Sima átúszással)
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", (event) => {
-          const href = anchor.getAttribute("href");
-          if (!href || href === "#") return;
+      window.addEventListener("hashchange", syncRoute);
+      syncRoute();
 
-          event.preventDefault();
-          closeMenu();
+      const closeBurger = () => {
+        if (!burger || !navWrap) return;
+        navWrap.classList.remove("open");
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Menü megnyitása");
+      };
 
-          // Szabályzatra váltás
-          if (href === "#szabalyzat") {
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const target = link.getAttribute("href");
+          if (!target || target === "#") return;
+
+          e.preventDefault();
+          closeBurger();
+
+          if (target === "#szabalyzat") {
             window.location.hash = "#szabalyzat";
             return;
           }
 
-          // Főoldali linkre kattintás
-          const isCurrentlyOnRules = window.location.hash.toLowerCase() === "#szabalyzat";
-          if (isCurrentlyOnRules) {
-            viewRules.style.display = "none";
-            viewHome.style.display = "block";
-            window.location.hash = href;
+          if (window.location.hash.toLowerCase() === "#szabalyzat") {
+            rulesView.style.display = "none";
+            homeView.style.display = "block";
+            window.location.hash = target;
           }
 
-          if (href === "#fooldal") {
-            if (isCurrentlyOnRules) {
-              window.location.hash = "#fooldal";
-            }
-            smoothScrollTo(0);
+          if (target === "#fooldal") {
+            jumpTo(0);
             return;
           }
 
-          // Kívánt szekció megkeresése és odaúsztatás
-          const targetEl = document.querySelector(href);
-          if (targetEl) {
-            const headerOffset = siteHeader ? siteHeader.offsetHeight + 10 : 76;
-            const targetY = Math.max(
-              0,
-              targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset
-            );
-            smoothScrollTo(targetY);
-            history.pushState(null, "", href);
+          const el = document.querySelector(target);
+          if (el) {
+            const offset = topbar ? topbar.offsetHeight + 10 : 76;
+            const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+            jumpTo(top);
+            history.pushState(null, "", target);
           }
         });
       });
 
-      // 4. Season visszaszámláló (1. Season nyitás: 2026. 12. 10. -> 2 hónap múlva: 2027. 02. 10. 14:00)
-      const initSeasonCountdown = () => {
-        const daysEl = document.getElementById("cd-days");
-        const hoursEl = document.getElementById("cd-hours");
-        const minsEl = document.getElementById("cd-mins");
-        const secsEl = document.getElementById("cd-secs");
-        const targetDateEl = document.getElementById("season-target-date");
-        const seasonLabelEl = document.getElementById("season-current-label");
-        if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
-
-        const HU_MONTHS = [
-          "január", "február", "március", "április", "május", "június",
-          "július", "augusztus", "szeptember", "október", "november", "december"
-        ];
-
-        const formatHuDate = (date) =>
-          `${date.getFullYear()}. ${HU_MONTHS[date.getMonth()]} ${date.getDate()}.`;
-
-        let seasonNumber = 1;
-        const targetDate = new Date("2027-02-10T14:00:00+01:00");
-
-        const advanceToUpcomingSeason = () => {
-          const now = Date.now();
-          while (now >= targetDate.getTime()) {
-            seasonNumber += 1;
-            targetDate.setMonth(targetDate.getMonth() + 2);
-          }
-          if (seasonLabelEl) {
-            seasonLabelEl.textContent =
-              seasonNumber === 1
-                ? "Season 1 • Nyitás: 2026. 12. 10."
-                : `Season ${seasonNumber} • 2 havonta váltás`;
-          }
-          if (targetDateEl) {
-            targetDateEl.textContent = `Következő Season: ${formatHuDate(targetDate)} 14:00 (2 havonta)`;
-          }
-        };
-
-        const pad = (num) => String(num).padStart(2, "0");
-
-        const updateCountdown = () => {
-          if (Date.now() >= targetDate.getTime()) {
-            advanceToUpcomingSeason();
-          }
-
-          const diff = Math.max(0, targetDate.getTime() - Date.now());
-          const totalSeconds = Math.floor(diff / 1000);
-          const days = Math.floor(totalSeconds / 86400);
-          const hours = Math.floor((totalSeconds % 86400) / 3600);
-          const mins = Math.floor((totalSeconds % 3600) / 60);
-          const secs = totalSeconds % 60;
-
-          daysEl.textContent = pad(days);
-          hoursEl.textContent = pad(hours);
-          minsEl.textContent = pad(mins);
-          secsEl.textContent = pad(secs);
-        };
-
-        advanceToUpcomingSeason();
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-      };
-
-      initSeasonCountdown();
-
-      // 5. Mobilmenü nyitás / zárás
-      if (menuToggle && mainNav) {
-        menuToggle.addEventListener("click", () => {
-          const willOpen = !mainNav.classList.contains("is-open");
-          mainNav.classList.toggle("is-open", willOpen);
-          menuToggle.classList.toggle("is-open", willOpen);
-          menuToggle.setAttribute("aria-expanded", String(willOpen));
-          menuToggle.setAttribute("aria-label", willOpen ? "Menü bezárása" : "Menü megnyitása");
+      if (burger && navWrap) {
+        burger.addEventListener("click", () => {
+          const next = !navWrap.classList.contains("open");
+          navWrap.classList.toggle("open", next);
+          burger.classList.toggle("open", next);
+          burger.setAttribute("aria-expanded", String(next));
+          burger.setAttribute("aria-label", next ? "Menü bezárása" : "Menü megnyitása");
         });
 
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
-            closeMenu();
-            menuToggle.focus();
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && navWrap.classList.contains("open")) {
+            closeBurger();
+            burger.focus();
           }
         });
       }
 
-      // 6. IP-cím másolása vágólapra
-      const copyTextToClipboard = async (text) => {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return;
-        }
+      // 2 havonta forduló season visszaszámláló (nyitás: 2026. 12. 10.)
+      const initTimer = () => {
+        const dEl = document.getElementById("t-days");
+        const hEl = document.getElementById("t-hours");
+        const mEl = document.getElementById("t-mins");
+        const sEl = document.getElementById("t-secs");
+        const dateEl = document.getElementById("season-date");
+        const badgeEl = document.getElementById("season-badge");
+        if (!dEl || !hEl || !mEl || !sEl) return;
 
-        const tempInput = document.createElement("textarea");
-        tempInput.value = text;
-        tempInput.setAttribute("readonly", "");
-        tempInput.style.position = "fixed";
-        tempInput.style.opacity = "0";
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
+        const months = [
+          "január", "február", "március", "április", "május", "június",
+          "július", "augusztus", "szeptember", "október", "november", "december"
+        ];
+
+        let season = 1;
+        const nextSeason = new Date("2027-02-10T14:00:00+01:00");
+
+        const rollSeason = () => {
+          while (Date.now() >= nextSeason.getTime()) {
+            season += 1;
+            nextSeason.setMonth(nextSeason.getMonth() + 2);
+          }
+          if (badgeEl) {
+            badgeEl.textContent = season === 1
+              ? "Season 1 • Nyitás: 2026. 12. 10."
+              : `Season ${season} • 2 havonta váltás`;
+          }
+          if (dateEl) {
+            const label = `${nextSeason.getFullYear()}. ${months[nextSeason.getMonth()]} ${nextSeason.getDate()}.`;
+            dateEl.textContent = `Következő Season: ${label} 14:00 (2 havonta)`;
+          }
+        };
+
+        const tick = () => {
+          if (Date.now() >= nextSeason.getTime()) rollSeason();
+          const left = Math.max(0, Math.floor((nextSeason.getTime() - Date.now()) / 1000));
+          dEl.textContent = String(Math.floor(left / 86400)).padStart(2, "0");
+          hEl.textContent = String(Math.floor((left % 86400) / 3600)).padStart(2, "0");
+          mEl.textContent = String(Math.floor((left % 3600) / 60)).padStart(2, "0");
+          sEl.textContent = String(left % 60).padStart(2, "0");
+        };
+
+        rollSeason();
+        tick();
+        setInterval(tick, 1000);
       };
 
-      let feedbackTimer = null;
+      initTimer();
 
-      copyButtons.forEach((button) => {
-        const labelEl = button.querySelector(".copy-label");
-        const defaultLabel = labelEl ? labelEl.textContent : button.textContent;
-        let resetBtnTimer = null;
+      const copyFallback = (text) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      };
 
-        button.addEventListener("click", async () => {
-          const ip = button.getAttribute("data-ip") || "galaxysmp.mcshost.com";
+      const msgEl = document.getElementById("copy-msg");
+      let msgTimeout = null;
 
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        const txtEl = btn.querySelector(".copy-txt");
+        const baseLabel = txtEl ? txtEl.textContent : btn.textContent;
+        let btnTimeout = null;
+
+        btn.addEventListener("click", async () => {
+          const ip = btn.getAttribute("data-ip") || "galaxysmp.mcshost.com";
           try {
-            await copyTextToClipboard(ip);
-
-            button.classList.add("is-copied");
-            if (labelEl) {
-              labelEl.textContent = "Kimásolva!";
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(ip);
+            } else {
+              copyFallback(ip);
             }
 
-            if (copyFeedback) {
-              copyFeedback.textContent = `A szerver IP-címe (${ip}) a vágólapra másolva.`;
-            }
+            btn.classList.add("copied");
+            if (txtEl) txtEl.textContent = "Kimásolva!";
+            if (msgEl) msgEl.textContent = `A szerver IP-címe (${ip}) a vágólapra másolva.`;
 
-            clearTimeout(resetBtnTimer);
-            resetBtnTimer = setTimeout(() => {
-              button.classList.remove("is-copied");
-              if (labelEl) {
-                labelEl.textContent = defaultLabel;
-              }
+            clearTimeout(btnTimeout);
+            btnTimeout = setTimeout(() => {
+              btn.classList.remove("copied");
+              if (txtEl) txtEl.textContent = baseLabel;
             }, 2000);
 
-            clearTimeout(feedbackTimer);
-            feedbackTimer = setTimeout(() => {
-              if (copyFeedback) {
-                copyFeedback.textContent = "";
-              }
+            clearTimeout(msgTimeout);
+            msgTimeout = setTimeout(() => {
+              if (msgEl) msgEl.textContent = "";
             }, 3500);
-          } catch (err) {
-            if (copyFeedback) {
-              copyFeedback.textContent = `Másold ki kézzel a szerver IP-t: ${ip}`;
-            }
+          } catch (_) {
+            if (msgEl) msgEl.textContent = `Másold ki kézzel a szerver IP-t: ${ip}`;
           }
         });
       });
     });
-  </script>
-
-<!-- Selymes egérgörgő (Smooth Wheel Scroll) -->
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script>
-    const lenis = new Lenis({
-      duration: 0.9,         // 1.2 helyett 0.9 (gyorsabban, lendületesebben célba ér)
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1.25  // 1.0 helyett 1.25 (icipicivel gyorsabb és többet görget)
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
   </script>
 </body>
 </html>
