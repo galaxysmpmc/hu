@@ -1095,7 +1095,7 @@
           <div class="season-info">
             <span class="season-tag" id="season-badge">Season 1 • Nyitás: 2026. 12. 10.</span>
             <p class="season-heading">Következő Season váltásig hátralévő idő</p>
-            <p class="season-note" id="season-date">Következő Season: 2027. február 10. 14:00 (2 havonta)</p>
+            <p class="season-note" id="season-date">Következő Season: 2027. február 10. 16:00 (2 havonta)</p>
           </div>
 
           <div class="timer-row" aria-live="off">
@@ -1249,7 +1249,7 @@
           <span class="kicker">Szerverinfó és működés</span>
           <h2>Nyitvatartás, Season és alapelvek</h2>
           <p>
-            Mikor megy a szerver, hogyan keltheted fel magadnak, és mikor jön a következő szezon.
+            Mikor megy a szerver, hogyan indíthatod el magadnak akár Discordon is, és mikor jön a következő szezon.
           </p>
         </div>
 
@@ -1261,10 +1261,10 @@
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </div>
-            <h3>14:00 – 22:00 aktív időszak (Auto-Wake)</h3>
+            <h3>14:00 – 22:00 aktív időszak &amp; Discord indítás</h3>
             <p>
               A szerver <strong>14:00-kor magától elindul</strong> és 2 óránként kap automatikus ébresztést egészen 22:00-ig. 
-              <strong>Kezdőbarát hibernáció:</strong> ha a szerver épp aludna, nem kell senkinek szólnod, <strong>elég rányomnod a belépésre a játékban</strong>, és 30 másodperc alatt magától felébred alád!
+              Ha épp aludna vagy le lenne állva, elég rányomnod a belépésre a játékban, vagy <strong>bármikor elindíthatod / megújíthatod közvetlenül Discordon is</strong> a <code>/server status</code> paranccsal és az alatta lévő gombokkal!
             </p>
           </article>
 
@@ -1281,7 +1281,7 @@
             <p>
               A szerver <strong>2026. december 10-én</strong> indult el az 1. Seasonnal. 
               <strong>2 havonta</strong> teljesen tiszta lapot kap mindenki, így a következő Season 
-              <strong>2027. február 10-én 14:00-kor</strong> veszi kezdetét!
+              <strong>2027. február 10-én 16:00-kor</strong> veszi kezdetét!
             </p>
           </article>
 
@@ -1347,7 +1347,7 @@
                 <span class="step-badge">3</span>
                 <div>
                   <strong>Lépj be a Discord szerverünkre</strong>
-                  <p>Itt értesülsz az eseményekről, a Season váltásokról és a közösségről.</p>
+                  <p>Itt értesülsz az eseményekről, a Season váltásokról, és a <code>/server status</code> paranccsal el is indíthatod vagy megújíthatod a szervert.</p>
                 </div>
               </li>
             </ol>
@@ -1355,7 +1355,7 @@
 
           <div class="join-right">
             <h3>Indulhat a MaceSMP?</h3>
-            <p>Másold ki az IP-t egyetlen kattintással, vagy ugorj be a Discordra!</p>
+            <p>Másold ki az IP-t egyetlen kattintással, vagy ugorj be a Discordra indítani!</p>
             <div class="stack-btns">
               <button type="button" class="btn btn-accent copy-btn" data-ip="galaxysmp.mcshost.com">
                 <span class="copy-txt">IP másolása: galaxysmp.mcshost.com</span>
@@ -1676,7 +1676,7 @@
         ];
 
         let season = 1;
-        const nextSeason = new Date("2027-02-10T14:00:00+01:00");
+        const nextSeason = new Date("2027-02-10T16:00:00+01:00");
 
         const rollSeason = () => {
           while (Date.now() >= nextSeason.getTime()) {
@@ -1690,7 +1690,7 @@
           }
           if (dateEl) {
             const label = `${nextSeason.getFullYear()}. ${months[nextSeason.getMonth()]} ${nextSeason.getDate()}.`;
-            dateEl.textContent = `Következő Season: ${label} 14:00 (2 havonta)`;
+            dateEl.textContent = `Következő Season: ${label} 16:00 (2 havonta)`;
           }
         };
 
